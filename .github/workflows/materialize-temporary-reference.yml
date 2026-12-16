@@ -39,7 +39,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git rm --cached -f Temporary-Reference
+          git rm --cached -r -f Temporary-Reference
           rm -rf Temporary-Reference
           git config -f .gitmodules --remove-section submodule.Temporary-Reference
           git add .gitmodules
