@@ -15,6 +15,11 @@ Verified: 2026-12-16
 
 The connected account returned 10 repositories in total; its second listing page was empty. No other accessible Tikora-named repository was found. The other six repositories were unrelated by name.
 
+## Supplemental source repositories
+
+- [Adjacent repository review](docs/ADJACENT-REPOSITORY-REVIEW.md) records the other six account repositories, the two additional pinned reference sources, and the inaccessible Minglora candidate.
+- [Creator-Hub-Live-CHL](https://github.com/ravaunrichards/Creator-Hub-Live-CHL) and [StreamBay](https://github.com/ravaunrichards/streambay-video-platform) are pinned as supplemental sources under `sources/`.
+
 ## Audit documents
 
 - [Repository inventory](docs/REPOSITORY-INVENTORY.md)
