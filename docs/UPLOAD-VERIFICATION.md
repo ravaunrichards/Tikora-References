@@ -5,15 +5,15 @@ Audit snapshot: 2026-12-16.
 ## Verified
 
 - Repository listing completed: 10 accessible repositories; second page empty.
-- Recursive tree reads completed without truncation for Tikora, Tikora-References, Reference and Temporary-Reference.
+- Recursive tree reads completed without truncation for Tikora, Tikora-References, Reference, Temporary-Reference, Creator-Hub-Live-CHL and streambay-video-platform.
 - All 70 Tikora production branch names were inventoried and recorded in docs/PRODUCTION-BRANCH-INVENTORY.md.
 - Non-default recursive tree reads completed for integrate-reference-library-artwork and separate-cohost-stage-layouts; remaining slash-containing branch refs could not be fetched as Git Trees through the current connector.
 - Reference: 520 blobs.
 - Temporary-Reference: 1,035 blobs and 14 directories.
-- Tikora-References: 8 blobs and 2 submodule gitlinks.
+- Tikora-References: 13 blobs and 4 submodule gitlinks.
 - Tikora production: 179 blobs and 35 directories.
-- Central submodule pointers match the current main-branch source commits observed in this audit.
-- Production pins the central commit containing those two source pointers.
+- All four central submodule pointers match the source commits pinned during this audit.
+- Production pins the latest central commit containing all four source pointers.
 - Exact blob-SHA comparison across all four pinned source repositories found 381 duplicate groups and 1,142 additional duplicate path occurrences. 1,141 occurrences are within Creator-Hub-Live-CHL; one cross-repository match is the empty .gitkeep marker shared by Creator-Hub-Live-CHL and StreamBay. Reference and Temporary-Reference still have zero exact cross-repository blob matches.
 - Complete 3,448-file index and exact-duplicate candidate CSV committed.
 - No source files were deleted or modified during this audit.
