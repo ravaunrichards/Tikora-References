@@ -24,3 +24,8 @@ git submodule update --init --recursive
 - `Temporary-Reference/` — temporary reference collection (`ravaunrichards/Temporary-Reference`), with exact copies already held in `Reference/` removed.
 
 The original source repositories remain separate; this repository pins their exact commits. Add future reference-only material here, or to the appropriate source collection, and update the pinned submodule commit when a source collection changes.
+
+
+## Master index and audit records
+
+Start at [INDEX.md](INDEX.md) for the repository inventory, category register, migration manifest, duplicate-resolution manifest and upload-verification report.
