@@ -12,7 +12,7 @@ The connected account listing contains 20 repositories. Sixteen belong to the Ti
 
 ### Production and central directory
 
-- [Tikora](https://github.com/ravaunrichards/Tikora) — production application and source of truth. Main tree inspected without truncation. Its `Tikora References` gitlink is verified to point to central reference commit `2a8e77e8cf8ae0e846ba85165e05e049e0046ea8`.
+- [Tikora](https://github.com/ravaunrichards/Tikora) — production application and source of truth. Main tree inspected without truncation. Its `Tikora References` gitlink is synchronized with the latest central main commit; see the execution log and final production tree verification.
 - [Tikora-References](https://github.com/ravaunrichards/Tikora-References) — central master index, source pins, inventories, manifests, duplicate records, migration and audit reports.
 
 ### Ten existing category repositories
@@ -47,7 +47,7 @@ The central repository pins these source repositories and commits. Category repo
 - All ten category repository trees were fetched recursively and returned `truncated=false`.
 - All ten contain README.md, INDEX.md and manifests/SOURCE-MANIFEST.csv.
 - All configured submodule pointers were checked against their pinned commit SHAs.
-- The production Tikora repository's reference submodule pointer was updated and re-fetched to verify it points at the central reference commit.
+- The production Tikora repository's reference submodule pointer was updated and re-fetched to verify it matches the central main commit at final verification.
 - Original source repositories and histories remain unchanged. No source files or duplicate candidates were deleted.
 
 ## Duplicate findings
