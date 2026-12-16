@@ -7,7 +7,7 @@ Verified 2026-12-16 against the connected GitHub account.
 - Accessible repositories: 10; second page empty.
 - Owner: ravaunrichards.
 - Tikora-related repositories: Tikora, Tikora-References, Reference, Temporary-Reference.
-- No additional accessible Tikora repository was identified by repository name. Production feature branches remain part of the audit scope.
+- Two additional repositories were assessed as useful adjacent references and pinned: Creator-Hub-Live-CHL (1,882 blobs, 70 directories) and streambay-video-platform (11 blobs, 4 directories). The other account repositories and the blocked Minglora candidate are documented in [ADJACENT-REPOSITORY-REVIEW.md](ADJACENT-REPOSITORY-REVIEW.md).
 
 ## Repository detail
 
@@ -17,6 +17,8 @@ Verified 2026-12-16 against the connected GitHub account.
 | ravaunrichards/Tikora-References | main | 8 blobs, 2 gitlinks; not truncated | Central directory |
 | ravaunrichards/Reference | main | 520 blobs, no directories; not truncated | Permanent screenshots and website-source note |
 | ravaunrichards/Temporary-Reference | main | 1,035 blobs, 14 directories; not truncated | Screenshots and categorized feature assets |
+| ravaunrichards/Creator-Hub-Live-CHL | main | 1,882 blobs, 70 directories; not truncated | Supplemental LIVE, LiveKit, guest, UI, database and QA reference source |
+| ravaunrichards/streambay-video-platform | main | 11 blobs, 4 directories; not truncated | Supplemental video upload, playback, creator channel and API-test reference source |
 
 ## Verified submodule pins
 
