@@ -35,14 +35,24 @@ jobs:
           path: _migration/temp-legacy
           fetch-depth: 1
 
+      - name: Remove Temporary-Reference submodule before materialization
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rm --cached -f Temporary-Reference
+          rm -rf Temporary-Reference
+          git config -f .gitmodules --remove-section submodule.Temporary-Reference
+          git add .gitmodules
+
       - name: Materialize and SHA-verify every manifest entry
         shell: bash
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import csv, hashlib, pathlib, shutil, sys
+          import csv, hashlib, pathlib, shutil
           root = pathlib.Path(".")
-          rows = [r for r in csv.DictReader(open("manifests/CATEGORY-ROUTING-MANIFEST.csv", newline="", encoding="utf-8")) if r["source_repository"] == "Temporary-Reference"]
+          with open("manifests/CATEGORY-ROUTING-MANIFEST.csv", newline="", encoding="utf-8") as f:
+              rows = [r for r in csv.DictReader(f) if r["source_repository"] == "Temporary-Reference"]
           expected = 1037
           if len(rows) != expected:
               raise SystemExit(f"Manifest mismatch: expected {expected}, found {len(rows)}")
@@ -75,14 +85,10 @@ jobs:
           print(f"SUCCESS: {len(seen)} Temporary-Reference files copied and SHA-1 verified.")
           PY
 
-      - name: Replace the source submodule with the verified snapshot
+      - name: Update indexes and write migration receipt
         shell: bash
         run: |
           set -euo pipefail
-          git rm --cached -f Temporary-Reference
-          rm -rf Temporary-Reference
-          git config -f .gitmodules --remove-section submodule.Temporary-Reference
-          git add .gitmodules
           python3 - <<'PY'
           from pathlib import Path
           p = Path("README.md")
@@ -101,6 +107,7 @@ jobs:
           p.write_text(s, encoding="utf-8")
           PY
           rm -rf _migration
+          mkdir -p docs
           cat > docs/TEMPORARY-REFERENCE-MIGRATION-RECEIPT.md <<'EOF'
           # Temporary-Reference Materialization Receipt
 
