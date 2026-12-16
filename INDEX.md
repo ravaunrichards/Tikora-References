@@ -15,7 +15,7 @@ Verified: 2026-12-16
 | [Tikora](https://github.com/ravaunrichards/Tikora) | Production application/source of truth | Main tree inspected; production files preserved |
 | [Tikora-References](https://github.com/ravaunrichards/Tikora-References) | Permanent master reference archive, original source pins, inventories, manifests and audit history | Authoritative; preserve |
 | [Reference](https://github.com/ravaunrichards/Reference) | Original permanent visual/product walkthrough source | Pinned source |
-| Temporary-Reference staging | Temporary intake collection; 1,037 files distributed and staging folder removed after SHA verification | Consolidation complete; not the master repository |
+| Temporary reference intake sources | Two temporary-only sources: Temporary-Reference (880 files) and Temporary-Reference- (521 files); 1,401 files total routed to permanent destinations with source integrity verified | Consolidated; neither is a permanent repository or dependency |
 | [Creator-Hub-Live-CHL](https://github.com/ravaunrichards/Creator-Hub-Live-CHL) | Supplemental LIVE, LiveKit, guest, UI, database and QA source | Pinned supplemental source |
 | [streambay-video-platform](https://github.com/ravaunrichards/streambay-video-platform) | Supplemental video upload/playback and creator-channel source | Pinned supplemental source |
 | [Tikora-Multi-Guest-References](https://github.com/ravaunrichards/Tikora-Multi-Guest-References) | Multi-Guest only | 9 Temporary-Reference files SHA-verified; other pinned sources retained |
@@ -26,7 +26,7 @@ Verified: 2026-12-16
 | [Tikora-Database-References](https://github.com/ravaunrichards/Tikora-Database-References) | Database and data model | Existing repository; no Temporary-Reference files assigned |
 | [Tikora-API-References](https://github.com/ravaunrichards/Tikora-API-References) | APIs and integrations | Existing repository; no Temporary-Reference files assigned |
 | [Tikora-Security-References](https://github.com/ravaunrichards/Tikora-Security-References) | Security and privacy | Existing repository; no Temporary-Reference files assigned |
-| [Tikora-UI-UX-References](https://github.com/ravaunrichards/Tikora-UI-UX-References) | UI/UX and design system | 1,014 Temporary-Reference files SHA-verified |
+| [Tikora-UI-UX-References](https://github.com/ravaunrichards/Tikora-UI-UX-References) | UI/UX and design system | 1,014 earlier manifest entries plus 520 additional temporary visual assets SHA-verified |
 | [Tikora-Infrastructure-References](https://github.com/ravaunrichards/Tikora-Infrastructure-References) | Infrastructure and DevOps | Existing repository; no Temporary-Reference files assigned |
 
 The permanent original Reference and supplemental Creator-Hub-Live-CHL and streambay-video-platform collections remain pinned source repositories. Category repositories provide organized feature-specific access and curated copies; they do not replace the master repository or upstream source histories.
@@ -70,6 +70,6 @@ Multi-Guest and Co-Host are separate capabilities and separate repositories. Co-
 
 ## Current limitations
 
-The central manifests document source inventory and duplicate candidates, but category-specific content migration is not complete. The Temporary-Reference staging migration is complete for 1,037 manifest entries; all 1,037 destination files have exact Git blob SHA matches. The original Temporary-Reference repository has not been deleted; repository-level deletion requires an owner-authorized GitHub repository administration action.
+The central manifests document source inventory and duplicate candidates. The two temporary intake sources have been consolidated: 880 files from Temporary-Reference and 521 files from Temporary-Reference- (520 image assets plus the website-link list). The 880 first-source files have exact Git blob SHA matches in permanent category repositories; all 520 migrated images have exact Git blob SHA matches and 520 SHA-256 manifest records. The website links are archived in the master repository. Neither temporary source repository was deleted; you can delete those temporary repositories after reviewing the permanent destinations.
 
-The master `Tikora-References` repository, its original source pins and upstream source histories must remain preserved independently of Temporary-Reference cleanup.
+The master `Tikora-References` repository, its original source pins and upstream source histories must remain preserved independently of temporary-source cleanup.
