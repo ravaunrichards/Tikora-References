@@ -55,3 +55,9 @@ The temporary repositories are now eligible for your separate manual repository 
 The production app's Reference Vault manifest has also been updated so the 1,035 migrated assets load from permanent category repositories; it contains no active Temporary-Reference asset URLs. The second temporary image set was deduplicated against existing permanent collections rather than kept as redundant copies.
 
 See [INDEX.md](INDEX.md), [CATEGORY-ROUTING-MANIFEST.csv](manifests/CATEGORY-ROUTING-MANIFEST.csv), [combined consolidation receipt](docs/TEMPORARY-SOURCES-CONSOLIDATION-RECEIPT.md), [duplicate disposition manifest](manifests/TEMPORARY-REFERENCE-DASH-DEDUPLICATION.csv), and the [website archive](docs/REFERENCE-WEBSITES.md).
+
+## Additional source pins — 16 December 2026
+
+The separately named `Temporary-References-1` and `Temporary-References-2` repositories were inspected as new intake sources (1,086 and 445 image files, respectively). Their exact main-branch commits are pinned as read-only submodules beneath `sources/intake/` in this master archive and in the UI/UX category repository. This keeps their files and histories accessible without copying byte-identical images or creating a binary transfer that could not be verified.
+
+Do not delete or rename either source repository while these pins are in use. The full per-file disposition is recorded in [TEMPORARY-REFERENCES-1-2-EXTRACTION.csv](manifests/TEMPORARY-REFERENCES-1-2-EXTRACTION.csv), with the execution limitations in [the intake report](docs/TEMPORARY-REFERENCES-1-2-EXECUTION-2026-12-16.md). These image-only sources add no production runtime dependency.

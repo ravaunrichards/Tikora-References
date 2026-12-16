@@ -55,3 +55,12 @@ The Tikora production repository exposes 70 branches. The branch-name inventory 
 ## Submodule integrity
 
 The production repository's `Tikora References` gitlink was updated to the latest central reference commit and verified by re-fetching the production main recursive tree. Each category repository's submodule gitlinks were checked against the commit SHA recorded in its source manifest.
+
+## Additional temporary intake sources — 16 December 2026
+
+| Repository | Default branch | Verified tree | Pinned commit |
+|---|---|---:|---|
+| Temporary-References-1 | main | 1,086 image blobs; not truncated | 2a7508747ebe819e2d6b6c5df0927b999787bc00 |
+| Temporary-References-2 | main | 445 image blobs; not truncated | 5242fc8fec3740445a1653c4219382cd77ec6200 |
+
+Both sources are pinned under `sources/intake/` in the master and UI/UX reference collections. Their per-file dispositions are in `manifests/TEMPORARY-REFERENCES-1-2-EXTRACTION.csv`. They are distinct from the older repositories named `Temporary-Reference` and `Temporary-Reference-`.

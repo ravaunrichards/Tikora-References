@@ -71,3 +71,15 @@ Four unrelated repositories are excluded from this Tikora-only work: Minglora-So
 ## Status
 
 Repository discovery, ten category repository initialization, source pinning, 154 direct file migrations, manifest verification and production submodule update are complete. Full physical migration of all 3,448 source paths, all-branch review, semantic/visual duplicate resolution and final ecosystem completeness are not yet complete.
+
+## Additional temporary reference intake — verified 16 December 2026
+
+Two additional, separately named source repositories were inspected: `Temporary-References-1` (1,086 image files) and `Temporary-References-2` (445 image files). Each has one branch (`main`); both recursive trees returned `truncated=false`. They are not the older `Temporary-Reference` and `Temporary-Reference-` sources described in the original consolidation history.
+
+All ten existing category repository main trees and the production and master main trees were inspected without truncation. The source images have been pinned at exact source commits in the UI/UX category collection and the master archive. A 1,531-row manifest records every source path and its exact SHA disposition. Exact comparison found 440 unique blobs not previously in Tikora, 180 shared blob SHAs between the new sources, 164 of which are duplicate content represented by the Source 1 pin, and 927 source file paths matching existing Tikora blobs (911 from Source 1 and 16 from Source 2).
+
+GitHub did not accept creating destination tree entries from source-repository blob SHAs that were absent from the destination object's store. No branch was moved during that failed attempt. The files are therefore preserved by immutable source submodule pins rather than standalone binary copies. This is a safe, retrievable archive route, but it is not the final physical file import. Both source repositories must remain available until a complete archival copy replaces these pins.
+
+Co-Host mapping was refreshed in `Tikora-CoHost-References`: 3 source captures already match local Co-Host copies and 8 match exact images in UI/UX. No image was overwritten. The production app's runtime code, database and dependencies were not changed because both sources contain only images.
+
+See [the full execution report](TEMPORARY-REFERENCES-1-2-EXECUTION-2026-12-16.md) and [the 1,531-row disposition manifest](../manifests/TEMPORARY-REFERENCES-1-2-EXTRACTION.csv). Full non-default production branch content review and independent standalone binary archival remain outstanding.

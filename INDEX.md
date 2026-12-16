@@ -78,3 +78,13 @@ Multi-Guest and Co-Host are separate capabilities and separate repositories. Co-
 The central manifests document source inventory and duplicate candidates. The two temporary intake sources have been consolidated: 880 files from Temporary-Reference and 521 files from Temporary-Reference- (520 image assets plus the website-link list). The 880 first-source files have exact Git blob SHA matches in permanent category repositories. Of the second source, 519 images are exact duplicates of the permanent Reference repository and one is an exact duplicate of the permanent Live Streaming repository; redundant copies were removed. The website links are archived in the master repository. The Tikora app's active Reference Vault URLs now point to permanent category repositories, not Temporary-Reference. Neither temporary source repository was deleted; you can delete those temporary repositories after reviewing the permanent destinations.
 
 The master `Tikora-References` repository, its original source pins and upstream source histories must remain preserved independently of temporary-source cleanup.
+
+## Additional intake repositories — 16 December 2026
+
+- [Temporary-References-1](https://github.com/ravaunrichards/Temporary-References-1) — 1,086 image files, pinned at `2a7508747ebe819e2d6b6c5df0927b999787bc00`.
+- [Temporary-References-2](https://github.com/ravaunrichards/Temporary-References-2) — 445 image files, pinned at `5242fc8fec3740445a1653c4219382cd77ec6200`.
+- Both complete sources are pinned under `sources/intake/` in `Tikora-UI-UX-References` and in this master repository. Their full Git history is preserved.
+- [File-level disposition manifest](manifests/TEMPORARY-REFERENCES-1-2-EXTRACTION.csv) records all 1,531 source paths, SHA values, deduplication decisions and destination paths.
+- [Execution and limitations report](docs/TEMPORARY-REFERENCES-1-2-EXECUTION-2026-12-16.md) records source inspection, verification and outstanding archival work.
+
+These two similarly named repositories are distinct from the earlier `Temporary-Reference` and `Temporary-Reference-` intakes documented in the historical consolidation receipts.
