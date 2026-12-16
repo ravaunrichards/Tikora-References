@@ -61,6 +61,10 @@ git submodule update --init --recursive
 
 Multi-Guest and Co-Host are separate capabilities and separate repositories. Co-Host covers simultaneous hosts, host roles/compositions and host-vs-host modes. Multi-Guest covers invitations, participant roster, capacity, join/leave/removal and guest publishing permissions. Shared LIVE layouts may be cross-referenced without merging the feature domains.
 
+## Latest execution log
+
+- [Verified migration execution log](docs/EXECUTION-LOG-2026-12-16.md) — 48 files migrated with exact source/destination blob SHA matches: 37 Multi-Guest and 11 Co-Host.
+
 ## Current limitations
 
 The central manifests document source inventory and duplicate candidates, but category-specific content migration is not complete. The ten existing category repositories are currently empty. No original source files were deleted. The connected GitHub actions used here do not expose repository creation or binary blob transfer, so bulk binary migration and byte-for-byte upload verification cannot be completed or claimed through this connection. See the current scope/status report for exact completion gates.
