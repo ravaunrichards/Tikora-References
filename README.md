@@ -45,11 +45,13 @@ Permanent master reference repository and source-of-truth archive for reference 
 Both temporary intake repositories were staging-only sources. Neither is a permanent repository, dependency, source of truth, submodule, or runtime requirement.
 
 - `Temporary-Reference`: 880 files inspected; all 880 exact Git blob SHA matches were verified in permanent repositories (879 in `Tikora-UI-UX-References`, 1 in `Tikora-Live-Streaming-References`).
-- `Temporary-Reference-`: 521 files inspected; 520 image assets were migrated into `Tikora-UI-UX-References/references/Tikora-UI-UX/Screenshots/` and verified with SHA-256 checksums. The remaining `reference websites.txt` was archived as `docs/REFERENCE-WEBSITES.md` in this master repository.
-- The 520-image migration manifest is maintained at [TEMPORARY-REFERENCE-IMAGE-MIGRATION.csv](https://github.com/ravaunrichards/Tikora-UI-UX-References/blob/main/manifests/TEMPORARY-REFERENCE-IMAGE-MIGRATION.csv).
+- `Temporary-Reference-`: 521 files inspected. All 520 images were verified as exact Git-blob duplicates of 519 assets already in the permanent `Reference` repository and 1 asset already in `Tikora-Live-Streaming-References`. Redundant copies were removed after verification; no unique image was lost. The remaining `reference websites.txt` was archived as `docs/REFERENCE-WEBSITES.md` in this master repository.
+- The 520-file duplicate disposition is recorded in [TEMPORARY-REFERENCE-DASH-DEDUPLICATION.csv](manifests/TEMPORARY-REFERENCE-DASH-DEDUPLICATION.csv).
 - The permanent category repositories listed above are the organized access points. This repository remains the master index, routing policy and audit record.
 - No application code should import, fetch, link to, or depend on either temporary repository.
 
 The temporary repositories are now eligible for your separate manual repository deletion after you review the permanent destinations. This migration did not delete either source repository.
 
-See [INDEX.md](INDEX.md), [CATEGORY-ROUTING-MANIFEST.csv](manifests/CATEGORY-ROUTING-MANIFEST.csv), [migration receipt](docs/TEMPORARY-REFERENCE-MIGRATION-RECEIPT.md), and the [second-source website archive](docs/REFERENCE-WEBSITES.md).
+The production app's Reference Vault manifest has also been updated so the 1,035 migrated assets load from permanent category repositories; it contains no active Temporary-Reference asset URLs. The second temporary image set was deduplicated against existing permanent collections rather than kept as redundant copies.
+
+See [INDEX.md](INDEX.md), [CATEGORY-ROUTING-MANIFEST.csv](manifests/CATEGORY-ROUTING-MANIFEST.csv), [combined consolidation receipt](docs/TEMPORARY-SOURCES-CONSOLIDATION-RECEIPT.md), [duplicate disposition manifest](manifests/TEMPORARY-REFERENCE-DASH-DEDUPLICATION.csv), and the [website archive](docs/REFERENCE-WEBSITES.md).
