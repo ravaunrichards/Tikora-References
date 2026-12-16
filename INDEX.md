@@ -8,12 +8,14 @@ Verified: 2026-12-16
 
 | Repository | Role | Verified contents | Status |
 |---|---|---:|---|
-| [Tikora](https://github.com/ravaunrichards/Tikora) | Production application/source of truth | 179 blobs, 35 directories, central submodule | Inspected; main and 60+ branches listed |
-| [Tikora-References](https://github.com/ravaunrichards/Tikora-References) | Central index and source pinning | 8 tracked files, 2 submodule gitlinks | Active |
+| [Tikora](https://github.com/ravaunrichards/Tikora) | Production application/source of truth | 179 blobs, 35 directories, central submodule | Inspected; 70 branch names inventoried |
+| [Tikora-References](https://github.com/ravaunrichards/Tikora-References) | Central index and source pinning | 13 tracked files, 4 submodule gitlinks | Active |
 | [Reference](https://github.com/ravaunrichards/Reference) | Permanent visual/product walkthrough | 520 blobs: 519 images + reference websites.txt | Pinned source |
 | [Temporary-Reference](https://github.com/ravaunrichards/Temporary-Reference) | Additional screenshots, layouts, badges and feature material | 1,035 blobs, 14 directories | Pinned source |
+| [Creator-Hub-Live-CHL](https://github.com/ravaunrichards/Creator-Hub-Live-CHL) | Supplemental LIVE, guest, UI, database and QA references | 1,882 blobs, 70 directories | Pinned under sources/ |
+| [streambay-video-platform](https://github.com/ravaunrichards/streambay-video-platform) | Supplemental video and creator-channel references | 11 blobs, 4 directories | Pinned under sources/ |
 
-The connected account returned 10 repositories in total; its second listing page was empty. No other accessible Tikora-named repository was found. The other six repositories were unrelated by name.
+The connected account returned 10 repositories in total; its second listing page was empty. The remaining account repositories are classified in the adjacent-repository review; two are supplemental sources, one is inaccessible, and three were excluded as unrelated.
 
 ## Supplemental source repositories
 
@@ -45,4 +47,4 @@ Multi-Guest and Co-Host are separate capabilities and separate categories. Co-Ho
 
 ## Current limitations
 
-This audit inspected the complete default-branch recursive trees of the four Tikora repositories. Production branch names were inventoried, but every non-default branch tree has not yet been content-compared. The connected GitHub actions available here do not expose repository creation or binary blob transfer. Therefore category-specific repositories and bulk binary migrations are not claimed as completed. Original source repositories remain intact.
+This audit inspected the complete default-branch recursive trees of the four pinned reference-source repositories, plus Tikora and Tikora-References. All 70 production branch names were inventoried, but only two non-default branch trees could be recursively inspected. The connected GitHub actions available here do not expose repository creation or binary blob transfer. Therefore category-specific repositories and bulk binary migrations are not claimed as completed. Original source repositories remain intact.
