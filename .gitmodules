@@ -2,9 +2,6 @@
 	path = Reference
 	url = https://github.com/ravaunrichards/Reference.git
 
-[submodule "Temporary-Reference"]
-	path = Temporary-Reference
-	url = https://github.com/ravaunrichards/Temporary-Reference.git
 [submodule "Creator-Hub-Live-CHL"]
 	path = sources/Creator-Hub-Live-CHL
 	url = https://github.com/ravaunrichards/Creator-Hub-Live-CHL.git

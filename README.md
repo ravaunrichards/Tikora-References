@@ -25,7 +25,7 @@ git submodule update --init --recursive
 - `sources/Creator-Hub-Live-CHL/` — supplemental LIVE, LiveKit, guest, UI, database and QA references.
 - `sources/streambay-video-platform/` — supplemental video upload, playback, creator channel and API-test references.
 
-The original source repositories remain separate; this repository pins their exact commits. The two `sources/` submodules are adjacent-project references, not production dependencies or replacement implementations. Add future reference-only material here, or to the appropriate source collection, and update the pinned submodule commit when a source collection changes.
+The permanent `Reference/` collection and supplemental `sources/` repositories remain pinned source collections. The former `Temporary-Reference` repository has been materialized as the ordinary `Temporary-Reference/` directory: 1,037 files copied from the recorded source commits and individually SHA-1 verified. Its source repository is retained until final owner-authorized deletion.
 
 
 ## Master index and audit records

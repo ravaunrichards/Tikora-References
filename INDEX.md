@@ -13,7 +13,7 @@ Verified: 2026-12-16
 | [Tikora](https://github.com/ravaunrichards/Tikora) | Production application/source of truth | Main tree inspected; production files preserved |
 | [Tikora-References](https://github.com/ravaunrichards/Tikora-References) | Central index, manifests and source pinning | Active |
 | [Reference](https://github.com/ravaunrichards/Reference) | Permanent visual/product walkthrough source | Pinned source |
-| [Temporary-Reference](https://github.com/ravaunrichards/Temporary-Reference) | Additional screenshots, layouts, badges and feature source | Pinned source |
+| [Temporary-Reference/](Temporary-Reference/) | Materialized snapshot: 1,037 files individually SHA-1 verified; original source repository retained pending deletion | Consolidated |
 | [Creator-Hub-Live-CHL](https://github.com/ravaunrichards/Creator-Hub-Live-CHL) | Supplemental LIVE, LiveKit, guest, UI, database and QA source | Pinned supplemental source |
 | [streambay-video-platform](https://github.com/ravaunrichards/streambay-video-platform) | Supplemental video upload/playback and creator-channel source | Pinned supplemental source |
 | [Tikora-Multi-Guest-References](https://github.com/ravaunrichards/Tikora-Multi-Guest-References) | Multi-Guest only | Existing repository; currently empty |
@@ -27,7 +27,7 @@ Verified: 2026-12-16
 | [Tikora-UI-UX-References](https://github.com/ravaunrichards/Tikora-UI-UX-References) | UI/UX and design system | Existing repository; currently empty |
 | [Tikora-Infrastructure-References](https://github.com/ravaunrichards/Tikora-Infrastructure-References) | Infrastructure and DevOps | Existing repository; currently empty |
 
-The four pinned source collections remain separate repositories. Their source histories and original paths are preserved; they are not production dependencies or replacement implementations.
+The permanent Reference and supplemental Creator-Hub-Live-CHL and streambay-video-platform collections remain pinned source repositories. Temporary-Reference is now a materialized, SHA-verified directory with its original paths preserved; it is no longer a submodule.
 
 ## Supplemental source repositories
 
