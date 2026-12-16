@@ -17,6 +17,7 @@ The connected account returned 10 repositories in total; its second listing page
 
 ## Supplemental source repositories
 
+- [Production branch inventory](docs/PRODUCTION-BRANCH-INVENTORY.md) records all branch names and branch-tree inspection limits.
 - [Adjacent repository review](docs/ADJACENT-REPOSITORY-REVIEW.md) records the other six account repositories, the two additional pinned reference sources, and the inaccessible Minglora candidate.
 - [Creator-Hub-Live-CHL](https://github.com/ravaunrichards/Creator-Hub-Live-CHL) and [StreamBay](https://github.com/ravaunrichards/streambay-video-platform) are pinned as supplemental sources under `sources/`.
 
