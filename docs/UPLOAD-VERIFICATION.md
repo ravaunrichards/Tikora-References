@@ -14,7 +14,8 @@ Audit snapshot: 2026-12-16.
 - Tikora production: 179 blobs and 35 directories.
 - Central submodule pointers match the current main-branch source commits observed in this audit.
 - Production pins the central commit containing those two source pointers.
-- Exact cross-source blob-SHA comparison returned zero matches.
+- Exact blob-SHA comparison across all four pinned source repositories found 381 duplicate groups and 1,142 additional duplicate path occurrences. 1,141 occurrences are within Creator-Hub-Live-CHL; one cross-repository match is the empty .gitkeep marker shared by Creator-Hub-Live-CHL and StreamBay. Reference and Temporary-Reference still have zero exact cross-repository blob matches.
+- Complete 3,448-file index and exact-duplicate candidate CSV committed.
 - No source files were deleted or modified during this audit.
 
 - Additional supplemental source trees read without truncation: Creator-Hub-Live-CHL (1,882 blobs, 70 directories) and streambay-video-platform (11 blobs, 4 directories).
@@ -25,6 +26,7 @@ Audit snapshot: 2026-12-16.
 - Full byte-for-byte download/re-upload of all source blobs.
 - Minglora-Social-Network inspection remains blocked by GitHub HTTP 403 Terms of Service enforcement.
 - Perceptual image duplicate analysis and semantic document comparison.
+- Path-reference and runtime dependency analysis for the 1,142 exact duplicate candidates before deletion.
 - Full content comparison of all non-default production branches.
 - Creation of category-specific repositories in the destination register.
 - End-to-end resumable binary upload/retry tests.
