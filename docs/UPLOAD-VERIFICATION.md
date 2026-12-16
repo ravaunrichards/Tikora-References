@@ -8,7 +8,7 @@ Audit snapshot: 2026-12-16.
 - Recursive tree reads completed without truncation for Tikora, Tikora-References, Reference and Temporary-Reference.
 - Reference: 520 blobs.
 - Temporary-Reference: 1,035 blobs and 14 directories.
-- Tikora-References: 2 blobs and 2 submodule gitlinks.
+- Tikora-References: 8 blobs and 2 submodule gitlinks.
 - Tikora production: 179 blobs and 35 directories.
 - Central submodule pointers match the current main-branch source commits observed in this audit.
 - Production pins the central commit containing those two source pointers.
