@@ -37,7 +37,8 @@ The four pinned source collections remain separate repositories. Their source hi
 
 ## Complete manifests
 
-- [Complete source file index](manifests/REFERENCE-FILE-INDEX.csv) — historical audited file-path inventory with source commit, blob SHA and size.
+- [Complete source file index](manifests/REFERENCE-FILE-INDEX.csv) — 3,448 audited file paths with source commit, blob SHA and size.
+- [Complete category routing manifest](manifests/CATEGORY-ROUTING-MANIFEST.csv) — all 3,448 source paths assigned to a canonical category repository, with direct-migration status and manual-review flag.
 - [Exact duplicate candidates](manifests/EXACT-DUPLICATE-BLOB-CANDIDATES.csv) — additional path occurrences for byte-identical blobs.
 - [Duplicate analysis](docs/EXACT-DUPLICATE-ANALYSIS.md) — duplicate counts and safe-resolution policy.
 
