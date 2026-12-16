@@ -60,7 +60,7 @@ Four unrelated repositories are excluded from this Tikora-only work: Minglora-So
 
 ## Remaining work and honest completion gate
 
-- The remaining 3,294 source paths are accessible through pinned source collections and have canonical category assignments in CATEGORY-ROUTING-MANIFEST.csv; they have not all been physically copied into category repositories. The 154 direct copies are the only files claimed as migrated and SHA-verified.
+- The remaining 3,294 source paths are accessible through pinned source collections and have canonical category assignments in CATEGORY-ROUTING-MANIFEST.csv; they have not all been physically copied into category repositories. The 154 direct category-repository copies remain SHA-verified; an additional 123 Temporary-Reference assets are now copied and SHA-verified in the central archive. The central archive preserves 143 Temporary-Reference assets in total, including 20 already represented in their dedicated category repositories.
 - The routing manifest flags 1,650 generic visual or general technical paths for manual category review; no file is omitted from the inventory.
 - Review all remaining source paths for category ownership and record a complete source-to-category disposition.
 - Complete semantic document comparison and perceptual image duplicate review.
