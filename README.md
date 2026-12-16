@@ -10,6 +10,7 @@ Central reference library and single source of truth for reference material used
 - Before adding a reference, check this repository and its nested collections for an existing copy to avoid duplication.
 - Keep application runtime assets in the Tikora application repository only when the application needs them as deployed assets; do not treat those runtime copies as the master reference library.
 - Preserve source files and existing folder structures when moving or reorganizing references. Update Tikora's paths and scripts when a reference location changes.
+- Keep exact duplicate files in one canonical collection only. The permanent `Reference/` collection is canonical when an identical file also appears in `Temporary-Reference/`.
 
 ## Initialize all collections
 
@@ -19,8 +20,7 @@ git submodule update --init --recursive
 
 ## Collections
 
-- `Reference/` — original permanent reference collection (`ravaunrichards/Reference`).
-- `Temporary-Reference/` — original temporary reference collection (`ravaunrichards/Temporary-Reference`).
-- `temporary-reference/` — six curated image references formerly stored at `Tikora/public/assets/reference/temporary-reference/`.
+- `Reference/` — permanent reference collection (`ravaunrichards/Reference`).
+- `Temporary-Reference/` — temporary reference collection (`ravaunrichards/Temporary-Reference`), with exact copies already held in `Reference/` removed.
 
-The original source repositories remain unchanged; this repository pins their exact commits. Add future reference-only material here, or to the appropriate source collection, and update the pinned submodule commit when a source collection changes.
+The original source repositories remain separate; this repository pins their exact commits. Add future reference-only material here, or to the appropriate source collection, and update the pinned submodule commit when a source collection changes.
