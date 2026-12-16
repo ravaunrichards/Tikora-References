@@ -73,3 +73,8 @@ git submodule update --init --recursive
 ## Production repository reference pointer
 
 The Tikora production repository's `Tikora References` gitlink is synchronized with the central reference repository's latest main commit. The final verification re-fetches both refs and confirms exact commit-SHA equality. This changes only the production submodule pointer; no production application source files are modified.
+
+
+## Complete source routing manifest
+
+Created `manifests/CATEGORY-ROUTING-MANIFEST.csv` with one row for each of the 3,448 blob paths across the four pinned source collections. Each row records the source repository and commit, original path, canonical category repository, source collection path, blob SHA, size, migration status and manual-review flag. The manifest records 154 direct SHA-verified migrations and 3,294 source-only paths. Generic visual/general technical routes are flagged for manual review; no source path was silently omitted.
