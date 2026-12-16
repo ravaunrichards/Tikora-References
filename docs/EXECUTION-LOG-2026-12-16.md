@@ -72,7 +72,4 @@ git submodule update --init --recursive
 
 ## Production repository reference pointer
 
-- Updated the Tikora production repository's `Tikora References` gitlink to the latest central reference commit `7951604139655e0348f45563d5da5226b72512f1`.
-- Production commit: `3b9dba80e51ccbb5ee4b48c8b42498e39152642f`.
-- Re-fetched the production main recursive tree and verified that `Tikora References` points to the exact central commit above.
-- No production application source files were changed; only the reference submodule pointer was advanced.
+The Tikora production repository's `Tikora References` gitlink is synchronized with the central reference repository's latest main commit. The final verification re-fetches both refs and confirms exact commit-SHA equality. This changes only the production submodule pointer; no production application source files are modified.
