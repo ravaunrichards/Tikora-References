@@ -40,10 +40,16 @@ Permanent master reference repository and source-of-truth archive for reference 
 - `sources/streambay-video-platform/` — supplemental video upload, playback, creator channel and API-test source pinned at its original commit.
 - The original source repositories and their histories remain the upstream evidence. Category copies are organized access paths, not replacements for the originals.
 
-## Temporary-Reference consolidation
+## Temporary reference consolidation and permanent routing
 
-The 1,037 files inventoried from `Temporary-Reference` were distributed to their manifest-assigned permanent category repositories and SHA-1 verified against the recorded source Git blob IDs. Temporary staging directories were removed after verification. This cleanup did not make `Temporary-Reference` the master source, and it did not authorize deletion or replacement of this `Tikora-References` repository or its original source collections.
+Both temporary intake repositories were staging-only sources. Neither is a permanent repository, dependency, source of truth, submodule, or runtime requirement.
 
-The original `Temporary-Reference` repository remains intact pending its separate repository-level deletion. The permanent `Tikora-References` repository must remain.
+- `Temporary-Reference`: 880 files inspected; all 880 exact Git blob SHA matches were verified in permanent repositories (879 in `Tikora-UI-UX-References`, 1 in `Tikora-Live-Streaming-References`).
+- `Temporary-Reference-`: 521 files inspected; 520 image assets were migrated into `Tikora-UI-UX-References/references/Tikora-UI-UX/Screenshots/` and verified with SHA-256 checksums. The remaining `reference websites.txt` was archived as `docs/REFERENCE-WEBSITES.md` in this master repository.
+- The 520-image migration manifest is maintained at [TEMPORARY-REFERENCE-IMAGE-MIGRATION.csv](https://github.com/ravaunrichards/Tikora-UI-UX-References/blob/main/manifests/TEMPORARY-REFERENCE-IMAGE-MIGRATION.csv).
+- The permanent category repositories listed above are the organized access points. This repository remains the master index, routing policy and audit record.
+- No application code should import, fetch, link to, or depend on either temporary repository.
 
-See [INDEX.md](INDEX.md), [CATEGORY-ROUTING-MANIFEST.csv](manifests/CATEGORY-ROUTING-MANIFEST.csv), and [migration receipt](docs/TEMPORARY-REFERENCE-MIGRATION-RECEIPT.md).
+The temporary repositories are now eligible for your separate manual repository deletion after you review the permanent destinations. This migration did not delete either source repository.
+
+See [INDEX.md](INDEX.md), [CATEGORY-ROUTING-MANIFEST.csv](manifests/CATEGORY-ROUTING-MANIFEST.csv), [migration receipt](docs/TEMPORARY-REFERENCE-MIGRATION-RECEIPT.md), and the [second-source website archive](docs/REFERENCE-WEBSITES.md).
