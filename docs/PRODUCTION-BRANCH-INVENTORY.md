@@ -99,4 +99,27 @@ The following names explicitly indicate reference-library, source-integration, l
 
 ## Branch tree inspection status
 
-The default branch and the trees for `integrate-reference-library-artwork` and `separate-cohost-stage-layouts` were fetched recursively without truncation. The connector rejected direct Git Trees URLs for branch names containing slash characters, so the remaining non-default branch trees were not independently fetched or compared in this session. Branch names are fully inventoried, but this is not a complete branch-content audit. Review those refs through a Git clone or GitHub API-capable environment before merging or migrating branch-only files.
+The default branch and 15 reference/feature-related non-default branch trees were fetched recursively by immutable commit SHA, avoiding slash-containing branch-ref URL issues. All 15 reads returned complete, non-truncated trees. These branch trees are historical snapshots and contain path differences from current `main`; branch-only paths are not automatically migration candidates. The other 54 branches were name-inventoried but not recursively tree-audited because they were not classified as reference/feature-priority branches. Do not merge, migrate or delete branch-only material without reviewing its history, imports, tests and production relevance.
+
+
+## Additional verified branch-tree audit — 2026-12-16
+
+The following 15 reference/feature-priority branch trees were independently fetched recursively by commit SHA and confirmed non-truncated:
+
+- `agent/complete-reference-folder-structure`
+- `agent/reference-gift-catalogue-2026-12-14`
+- `agent/tikora-reference-audit-doc-sync`
+- `feat/guest-layout-settings-regression`
+- `feat/separate-cohost-multi-guest`
+- `feature/live-cohost-multiguest-current-main`
+- `feature/live-multi-guest`
+- `feature/multi-guest-layouts`
+- `feature/separate-multi-guest-cohost`
+- `fix/ci-typecheck-reference-docs`
+- `fix/live-cohost-capacity-acceptance`
+- `fix/reference-asset-library-taxonomy`
+- `integrate-reference-library-artwork`
+- `separate-cohost-stage-layouts`
+- `test/reference-manifest-integrity`
+
+Branch-only paths were observed across these historical snapshots. They are retained as branch history and are not copied or removed automatically. This is a priority branch-tree inspection, not a complete content review of all 70 branch histories.
