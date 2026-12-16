@@ -4,34 +4,46 @@ Production source of truth: https://github.com/ravaunrichards/Tikora
 Central directory: this repository
 Verified: 2026-12-16
 
+> **Current authoritative scope and status:** [CURRENT-TIKORA-SCOPE-AND-STATUS.md](docs/CURRENT-TIKORA-SCOPE-AND-STATUS.md). It supersedes historical account-count and category-repository status statements in older audit records.
+
 ## Repository directory
 
-| Repository | Role | Verified contents | Status |
-|---|---|---:|---|
-| [Tikora](https://github.com/ravaunrichards/Tikora) | Production application/source of truth | 179 blobs, 35 directories, central submodule | Inspected; 70 branch names inventoried |
-| [Tikora-References](https://github.com/ravaunrichards/Tikora-References) | Central index and source pinning | 13 tracked files, 4 submodule gitlinks | Active |
-| [Reference](https://github.com/ravaunrichards/Reference) | Permanent visual/product walkthrough | 520 blobs: 519 images + reference websites.txt | Pinned source |
-| [Temporary-Reference](https://github.com/ravaunrichards/Temporary-Reference) | Additional screenshots, layouts, badges and feature material | 1,035 blobs, 14 directories | Pinned source |
-| [Creator-Hub-Live-CHL](https://github.com/ravaunrichards/Creator-Hub-Live-CHL) | Supplemental LIVE, guest, UI, database and QA references | 1,882 blobs, 70 directories | Pinned under sources/ |
-| [streambay-video-platform](https://github.com/ravaunrichards/streambay-video-platform) | Supplemental video and creator-channel references | 11 blobs, 4 directories | Pinned under sources/ |
+| Repository | Role | Status |
+|---|---|---|
+| [Tikora](https://github.com/ravaunrichards/Tikora) | Production application/source of truth | Main tree inspected; production files preserved |
+| [Tikora-References](https://github.com/ravaunrichards/Tikora-References) | Central index, manifests and source pinning | Active |
+| [Reference](https://github.com/ravaunrichards/Reference) | Permanent visual/product walkthrough source | Pinned source |
+| [Temporary-Reference](https://github.com/ravaunrichards/Temporary-Reference) | Additional screenshots, layouts, badges and feature source | Pinned source |
+| [Creator-Hub-Live-CHL](https://github.com/ravaunrichards/Creator-Hub-Live-CHL) | Supplemental LIVE, LiveKit, guest, UI, database and QA source | Pinned supplemental source |
+| [streambay-video-platform](https://github.com/ravaunrichards/streambay-video-platform) | Supplemental video upload/playback and creator-channel source | Pinned supplemental source |
+| [Tikora-Multi-Guest-References](https://github.com/ravaunrichards/Tikora-Multi-Guest-References) | Multi-Guest only | Existing repository; currently empty |
+| [Tikora-CoHost-References](https://github.com/ravaunrichards/Tikora-CoHost-References) | Co-Host only | Existing repository; currently empty |
+| [Tikora-Live-Streaming-References](https://github.com/ravaunrichards/Tikora-Live-Streaming-References) | LIVE streaming | Existing repository; currently empty |
+| [Tikora-Messaging-References](https://github.com/ravaunrichards/Tikora-Messaging-References) | Messaging and calling | Existing repository; currently empty |
+| [Tikora-Authentication-References](https://github.com/ravaunrichards/Tikora-Authentication-References) | Authentication and identity | Existing repository; currently empty |
+| [Tikora-Database-References](https://github.com/ravaunrichards/Tikora-Database-References) | Database and data model | Existing repository; currently empty |
+| [Tikora-API-References](https://github.com/ravaunrichards/Tikora-API-References) | APIs and integrations | Existing repository; currently empty |
+| [Tikora-Security-References](https://github.com/ravaunrichards/Tikora-Security-References) | Security and privacy | Existing repository; currently empty |
+| [Tikora-UI-UX-References](https://github.com/ravaunrichards/Tikora-UI-UX-References) | UI/UX and design system | Existing repository; currently empty |
+| [Tikora-Infrastructure-References](https://github.com/ravaunrichards/Tikora-Infrastructure-References) | Infrastructure and DevOps | Existing repository; currently empty |
 
-The connected account returned 10 repositories in total; its second listing page was empty. The remaining account repositories are classified in the adjacent-repository review; two are supplemental sources, one is inaccessible, and three were excluded as unrelated.
+The four pinned source collections remain separate repositories. Their source histories and original paths are preserved; they are not production dependencies or replacement implementations.
 
 ## Supplemental source repositories
 
-- [Production branch inventory](docs/PRODUCTION-BRANCH-INVENTORY.md) records all branch names and branch-tree inspection limits.
-- [Adjacent repository review](docs/ADJACENT-REPOSITORY-REVIEW.md) records the other six account repositories, the two additional pinned reference sources, and the inaccessible Minglora candidate.
-- [Creator-Hub-Live-CHL](https://github.com/ravaunrichards/Creator-Hub-Live-CHL) and [StreamBay](https://github.com/ravaunrichards/streambay-video-platform) are pinned as supplemental sources under `sources/`.
+- [Production branch inventory](docs/PRODUCTION-BRANCH-INVENTORY.md) records production branch names and inspection limits.
+- [Adjacent repository review](docs/ADJACENT-REPOSITORY-REVIEW.md) records supplemental-source rationale and the Tikora-only account boundary.
+- [Current Tikora scope and status](docs/CURRENT-TIKORA-SCOPE-AND-STATUS.md) records the latest account discovery, empty category destinations and remaining execution limits.
 
 ## Complete manifests
 
-- [Complete source file index](manifests/REFERENCE-FILE-INDEX.csv) — 3,448 paths with source commit, blob SHA and size.
-- [Exact duplicate candidates](manifests/EXACT-DUPLICATE-BLOB-CANDIDATES.csv) — every additional path occurrence for byte-identical blobs.
-- [Duplicate analysis](docs/EXACT-DUPLICATE-ANALYSIS.md) — counts and safe-resolution policy.
+- [Complete source file index](manifests/REFERENCE-FILE-INDEX.csv) — historical audited file-path inventory with source commit, blob SHA and size.
+- [Exact duplicate candidates](manifests/EXACT-DUPLICATE-BLOB-CANDIDATES.csv) — additional path occurrences for byte-identical blobs.
+- [Duplicate analysis](docs/EXACT-DUPLICATE-ANALYSIS.md) — duplicate counts and safe-resolution policy.
 
 ## Audit documents
 
-- [Repository inventory](docs/REPOSITORY-INVENTORY.md)
+- [Repository inventory](docs/REPOSITORY-INVENTORY.md) — historical baseline; see the current scope update for corrected account discovery.
 - [Feature/category destination register](docs/CATEGORY-DESTINATION-REGISTER.md)
 - [Source-to-destination migration manifest](docs/MIGRATION-MANIFEST.md)
 - [Duplicate-resolution manifest](docs/DUPLICATE-RESOLUTION-MANIFEST.md)
@@ -39,12 +51,16 @@ The connected account returned 10 repositories in total; its second listing page
 
 ## Initialize preserved source collections
 
-Clone with submodules, or run: git submodule update --init --recursive
+Clone with submodules, or run:
+
+```bash
+git submodule update --init --recursive
+```
 
 ## Separation rules
 
-Multi-Guest and Co-Host are separate capabilities and separate categories. Co-Host covers simultaneous hosts, host roles/compositions and host-vs-host modes. Multi-Guest covers invitations, participant roster, capacity, join/leave/removal and guest publishing permissions. Shared LIVE layouts may be cross-referenced without merging the feature domains.
+Multi-Guest and Co-Host are separate capabilities and separate repositories. Co-Host covers simultaneous hosts, host roles/compositions and host-vs-host modes. Multi-Guest covers invitations, participant roster, capacity, join/leave/removal and guest publishing permissions. Shared LIVE layouts may be cross-referenced without merging the feature domains.
 
 ## Current limitations
 
-This audit inspected the complete default-branch recursive trees of the four pinned reference-source repositories, plus Tikora and Tikora-References. All 70 production branch names were inventoried, but only two non-default branch trees could be recursively inspected. The connected GitHub actions available here do not expose repository creation or binary blob transfer. Therefore category-specific repositories and bulk binary migrations are not claimed as completed. Original source repositories remain intact.
+The central manifests document source inventory and duplicate candidates, but category-specific content migration is not complete. The ten existing category repositories are currently empty. No original source files were deleted. The connected GitHub actions used here do not expose repository creation or binary blob transfer, so bulk binary migration and byte-for-byte upload verification cannot be completed or claimed through this connection. See the current scope/status report for exact completion gates.
