@@ -1,24 +1,47 @@
 # Duplicate Detection and Resolution Manifest
 
-Audit snapshot: 2026-12-16.
+Audit snapshot: 2026-12-16. This manifest supersedes the earlier two-repository-only exact-duplicate result.
 
-## Exact duplicate comparison
+## Scope and method
 
-Current default-branch recursive trees were compared by Git blob SHA:
-- Reference: 520 blobs (519 images and one text source list).
-- Temporary-Reference: 1,035 blobs.
-- Exact cross-repository blob-SHA matches: 0.
+Compared Git blob SHA values across the pinned default-branch trees of Reference, Temporary-Reference, Creator-Hub-Live-CHL and streambay-video-platform. The complete per-file index is `manifests/REFERENCE-FILE-INDEX.csv`; every additional exact duplicate path occurrence is recorded in `manifests/EXACT-DUPLICATE-BLOB-CANDIDATES.csv`.
 
-This does not rule out visually similar images, renamed/recompressed copies, semantically repeated documents, repeated URLs, historical duplicates, or duplicates on non-default branches.
+## Results
 
-## Resolution rules
+| Source | Blob files |
+|---|---:|
+| Reference | 520 |
+| Temporary-Reference | 1,035 |
+| Creator-Hub-Live-CHL | 1,882 |
+| streambay-video-platform | 11 |
+| **Total** | **3,448** |
 
-- Same blob SHA: keep one canonical copy in Reference and record the removed source path only after replacement verification.
-- Same content with a different name or encoding: compare bytes and metadata before consolidating.
-- Similar screenshots or versions: preserve both unless equivalence is proven.
-- Conflicting or outdated guidance: retain dated versions and identify the authoritative version.
-- Repeated URL: deduplicate the index entry while preserving source context and attribution.
+- Unique blob SHAs: 2,306
+- Exact duplicate SHA groups: 381
+- Additional duplicate path occurrences: 1,142
+- Duplicate path occurrences inside Creator-Hub-Live-CHL: 1,141
+- Duplicate groups spanning repositories: 1
+- The one cross-repository match is the empty `.gitkeep` marker in Creator-Hub-Live-CHL and StreamBay.
+- Reference and Temporary-Reference have zero exact cross-repository blob matches in their current default-branch snapshots.
 
-## Result
+## Investigation findings
 
-No exact cross-source blob duplicates were detected in the current default-branch trees. No source files were deleted or renamed during this audit. Existing repository documentation reports that exact duplicates had previously been removed from Temporary-Reference; current SHA comparison is consistent with zero remaining exact duplicates. Similarity, semantic duplicates, all history and non-default branch content remain open.
+Many repeated blobs in Creator-Hub-Live-CHL are deliberately named CSS Style Lab examples. Sample files such as `Accessibility Settings.css`, `Account Settings.css` and `Coin Recharge.css` have identical contents, but each path is a separately named demo asset. Other repeated files may be Android/WebView mirrors or intentionally replicated source assets.
+
+Identical bytes do not prove a path is disposable. The files may be imported by HTML, packaging scripts, Android sync workflows, manifests or external consumers. The `.gitkeep` files preserve distinct empty directories.
+
+## Resolution
+
+- No files were deleted, renamed or overwritten.
+- Exact duplicate paths are exhaustively listed in the candidate CSV.
+- The source repositories and histories remain intact.
+- Candidate removal is deferred until path-reference, packaging, manifest and runtime dependency checks are performed in the owning repository.
+- No visual/perceptual duplicate claim is made for images; blob SHA only detects byte-identical content.
+
+## Required next checks before deletion
+
+1. Search every candidate path in source code, HTML, CSS imports, scripts, workflows and manifests.
+2. Identify whether the path is a platform mirror or a distinct demonstration/example.
+3. Replace references with a canonical shared asset only where semantics and build behavior match.
+4. Run the owning repository's complete test/build/packaging checks.
+5. Preserve the old path and history until the new path is verified and released.
