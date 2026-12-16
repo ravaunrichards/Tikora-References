@@ -1,0 +1,123 @@
+name: Materialize Temporary-Reference Snapshot
+
+on:
+  push:
+    paths:
+      - .github/workflows/materialize-temporary-reference.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  materialize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Tikora-References
+        uses: actions/checkout@v4
+        with:
+          submodules: false
+          fetch-depth: 0
+
+      - name: Checkout pinned Temporary-Reference source
+        uses: actions/checkout@v4
+        with:
+          repository: ravaunrichards/Temporary-Reference
+          ref: f399e3daf1471cfe486de7c59041dee91a9ba835
+          path: _migration/temp-main
+          fetch-depth: 1
+
+      - name: Checkout legacy source commit for two manifest entries
+        uses: actions/checkout@v4
+        with:
+          repository: ravaunrichards/Temporary-Reference
+          ref: dbb8e94ed9fd05267374ddcc5a477cf8a1552110
+          path: _migration/temp-legacy
+          fetch-depth: 1
+
+      - name: Materialize and SHA-verify every manifest entry
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import csv, hashlib, pathlib, shutil, sys
+          root = pathlib.Path(".")
+          rows = [r for r in csv.DictReader(open("manifests/CATEGORY-ROUTING-MANIFEST.csv", newline="", encoding="utf-8")) if r["source_repository"] == "Temporary-Reference"]
+          expected = 1037
+          if len(rows) != expected:
+              raise SystemExit(f"Manifest mismatch: expected {expected}, found {len(rows)}")
+          sources = {
+              "f399e3daf1471cfe486de7c59041dee91a9ba835": pathlib.Path("_migration/temp-main"),
+              "dbb8e94ed9fd05267374ddcc5a477cf8a1552110": pathlib.Path("_migration/temp-legacy"),
+          }
+          seen = set()
+          for row in rows:
+              commit, rel = row["source_commit"], row["source_path"]
+              if commit not in sources:
+                  raise SystemExit(f"Unapproved source commit: {commit}")
+              if rel in seen:
+                  raise SystemExit(f"Duplicate manifest path: {rel}")
+              seen.add(rel)
+              src = sources[commit] / rel
+              if not src.is_file():
+                  raise SystemExit(f"Missing source file at pinned commit: {commit}:{rel}")
+              data = src.read_bytes()
+              blob_sha = hashlib.sha1(f"blob {len(data)}\\0".encode() + data).hexdigest()
+              if blob_sha != row["source_blob_sha"]:
+                  raise SystemExit(f"SHA mismatch for {rel}: {blob_sha} != {row['source_blob_sha']}")
+              if len(data) != int(row["size_bytes"]):
+                  raise SystemExit(f"Size mismatch for {rel}")
+              dst = root / "Temporary-Reference" / rel
+              dst.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(src, dst)
+          if len(seen) != expected:
+              raise SystemExit(f"Copied {len(seen)} unique paths; expected {expected}")
+          print(f"SUCCESS: {len(seen)} Temporary-Reference files copied and SHA-1 verified.")
+          PY
+
+      - name: Replace the source submodule with the verified snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rm --cached -f Temporary-Reference
+          rm -rf Temporary-Reference
+          git config -f .gitmodules --remove-section submodule.Temporary-Reference
+          git add .gitmodules
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("README.md")
+          s = p.read_text(encoding="utf-8")
+          s = s.replace(
+              "The original source repositories remain separate; this repository pins their exact commits. The two `sources/` submodules are adjacent-project references, not production dependencies or replacement implementations. Add future reference-only material here, or to the appropriate source collection, and update the pinned submodule commit when a source collection changes.",
+              "The permanent `Reference/` collection and supplemental `sources/` repositories remain pinned source collections. The former `Temporary-Reference` repository has been materialized as the ordinary `Temporary-Reference/` directory: 1,037 files copied from the recorded source commits and individually SHA-1 verified. Its source repository is retained until final owner-authorized deletion."
+          )
+          p.write_text(s, encoding="utf-8")
+          p = Path("INDEX.md")
+          s = p.read_text(encoding="utf-8")
+          s = s.replace("| [Temporary-Reference](https://github.com/ravaunrichards/Temporary-Reference) | Additional screenshots, layouts, badges and feature source | Pinned source |",
+                        "| [Temporary-Reference/](Temporary-Reference/) | Materialized snapshot: 1,037 files individually SHA-1 verified; original source repository retained pending deletion | Consolidated |")
+          s = s.replace("The four pinned source collections remain separate repositories. Their source histories and original paths are preserved; they are not production dependencies or replacement implementations.",
+                        "The permanent Reference and supplemental Creator-Hub-Live-CHL and streambay-video-platform collections remain pinned source repositories. Temporary-Reference is now a materialized, SHA-verified directory with its original paths preserved; it is no longer a submodule.")
+          p.write_text(s, encoding="utf-8")
+          PY
+          rm -rf _migration
+          cat > docs/TEMPORARY-REFERENCE-MIGRATION-RECEIPT.md <<'EOF'
+          # Temporary-Reference Materialization Receipt
+
+          - Source repository: ravaunrichards/Temporary-Reference
+          - Pinned commits: f399e3daf1471cfe486de7c59041dee91a9ba835 (1,035 files), dbb8e94ed9fd05267374ddcc5a477cf8a1552110 (2 legacy manifest files)
+          - Files copied: 1,037
+          - Verification: every copied file's Git blob SHA-1 and byte size matched CATEGORY-ROUTING-MANIFEST.csv.
+          - Original paths and executable file modes were preserved.
+          - The source repository has not been deleted by this workflow.
+          EOF
+          git add -A
+
+      - name: Commit verified snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Materialize and verify Temporary-Reference snapshot"
+          git push
