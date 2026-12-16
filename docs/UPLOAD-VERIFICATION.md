@@ -49,3 +49,19 @@ The 15 reference/feature-priority non-default Tikora branches listed in `PRODUCT
 - All source paths are preserved under sources/<source-repository>/<original-path>.
 - Original source files and source repository histories remain unchanged.
 - The remaining category repositories still require migration batches. This does not close the full ecosystem completion gate.
+
+
+## Expanded category migration verification — 2026-12-16
+
+Direct-copy manifests and destination trees now verify 154/154 exact Git blob SHA matches:
+- Multi-Guest: 37/37
+- Co-Host: 11/11
+- Database: 53/53
+- Messaging: 27/27
+- Authentication: 4/4
+- API: 7/7
+- Security: 15/15
+
+All ten category repositories were recursively inspected after updates; each tree returned truncated=false and each repository contains README.md, INDEX.md and manifests/SOURCE-MANIFEST.csv. Each category repository also has its source collections recorded as pinned submodules or direct source-copy entries. UI/UX pins Reference and Temporary-Reference; LIVE Streaming pins Creator-Hub-Live-CHL, StreamBay and Temporary-Reference; Infrastructure pins Creator-Hub-Live-CHL and StreamBay. The other categories pin the source collections relevant to their scope.
+
+The 154 direct copies have source and destination SHA equality recorded in their category manifests. The remaining source files have not all been physically copied into category repositories; they remain available in the original pinned source collections. Full semantic and visual duplicate review, full branch-by-branch review and final completeness closure remain outstanding.
