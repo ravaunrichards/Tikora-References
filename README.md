@@ -14,7 +14,7 @@ Permanent master reference repository and source-of-truth archive for reference 
 ## Storage and organization policy
 
 - Keep the master source inventory, original source pins, routing manifests, duplicate register and migration/audit records here.
-- Keep original source collections available through their pinned repositories/submodules and preserve their exact commit references.
+- Preserve original source commit IDs, file paths, Git blob SHAs, manifests and migration records as provenance. Do not require inaccessible upstream repositories or Git submodules to load permanent reference assets.
 - Store curated feature-specific copies in the appropriate permanent Tikora category reference repositories, preserving useful paths and original filenames.
 - Do not keep temporary staging copies after their verified permanent disposition.
 - Keep production runtime assets in `ravaunrichards/Tikora` only when required by the deployed application.
@@ -35,10 +35,10 @@ Permanent master reference repository and source-of-truth archive for reference 
 
 ## Original and supplemental source collections
 
-- `Reference/` — permanent visual/product walkthrough source pinned as a Git submodule.
-- `sources/Creator-Hub-Live-CHL/` — supplemental LIVE, LiveKit, guest, UI, database and QA source pinned at its original commit.
-- `sources/streambay-video-platform/` — supplemental video upload, playback, creator channel and API-test source pinned at its original commit.
-- The original source repositories and their histories remain the upstream evidence. Category copies are organized access paths, not replacements for the originals.
+- `Reference/` — legacy visual/product walkthrough upstream; currently unavailable (GitHub 404). Of its 519 indexed images, 438 exact copies are available from permanent category repositories and 81 remain unavailable. No submodule checkout is required.
+- `Creator-Hub-Live-CHL` — historical supplemental LIVE/LiveKit/guest/UI/database/QA source; upstream currently returns GitHub 404. Its source identity and commit record are retained in the archive history, but it is not a checkout or runtime dependency.
+- `streambay-video-platform` — historical supplemental video upload/playback/creator-channel source; upstream currently returns GitHub 404. Its source identity and commit record are retained in the archive history, but it is not a checkout or runtime dependency.
+- The original upstream repositories listed in historical records currently return GitHub 404. Verified category copies are the accessible permanent assets; source commit IDs, original paths and blob SHAs remain recorded as provenance. Broken upstream submodule pointers have been removed so normal clones do not fail.
 
 ## Temporary reference consolidation and permanent routing
 
@@ -56,8 +56,12 @@ The production app's Reference Vault manifest has also been updated so the 1,035
 
 See [INDEX.md](INDEX.md), [CATEGORY-ROUTING-MANIFEST.csv](manifests/CATEGORY-ROUTING-MANIFEST.csv), [combined consolidation receipt](docs/TEMPORARY-SOURCES-CONSOLIDATION-RECEIPT.md), [duplicate disposition manifest](manifests/TEMPORARY-REFERENCE-DASH-DEDUPLICATION.csv), and the [website archive](docs/REFERENCE-WEBSITES.md).
 
-## Additional source pins — 16 December 2026
+## Additional intake consolidation — 16 December 2026
 
-The separately named `Temporary-References-1` and `Temporary-References-2` repositories were inspected as new intake sources (1,086 and 445 image files, respectively). Their exact main-branch commits are pinned as read-only submodules beneath `sources/intake/` in this master archive and in the UI/UX category repository. This keeps their files and histories accessible without copying byte-identical images or creating a binary transfer that could not be verified.
+The separately named `Temporary-References-1` and `Temporary-References-2` sources contained 1,086 and 445 image files (1,531 source paths total). All 1,531 paths now resolve to permanent destination files whose Git blob SHAs match the recorded source SHAs. This includes 440 unique images physically archived in `Tikora-UI-UX-References`; 917 exact matches were already present and 174 duplicate entries are represented by their identical permanent copies.
 
-Do not delete or rename either source repository while these pins are in use. The full per-file disposition is recorded in [TEMPORARY-REFERENCES-1-2-EXTRACTION.csv](manifests/TEMPORARY-REFERENCES-1-2-EXTRACTION.csv), with the execution limitations in [the intake report](docs/TEMPORARY-REFERENCES-1-2-EXECUTION-2026-12-16.md). These image-only sources add no production runtime dependency.
+The original upstream repositories currently return GitHub 404. Their submodule entries have been removed from the master and UI/UX repositories. The source commit IDs, source paths, blob SHAs, duplicate decisions and destination mappings remain preserved in the extraction manifest. No active Tikora application URL depends on either temporary repository.
+
+The legacy `Reference` upstream also returns 404. The Reference Vault has 438 exact permanent copies; 81 legacy images remain explicitly marked unavailable because no verified permanent binary was found. Do not replace those 81 with guessed images or URLs.
+
+See [the verified extraction manifest](manifests/TEMPORARY-REFERENCES-1-2-EXTRACTION.csv), [the execution and link-repair record](docs/TEMPORARY-REFERENCES-1-2-EXECUTION-2026-12-16.md), and [the master index](INDEX.md).

@@ -1,53 +1,67 @@
-# Temporary References 1 & 2 — Extraction and Integration Record
+# Temporary References 1 & 2 — Permanent Archive and Link Repair
 
 **Execution date:** 2026-12-16  
 **Scope:** `ravaunrichards/Tikora` and its permanent reference ecosystem.
 
-## Source repositories inspected
+## Source inventory
 
-| Source | Branches | Commit pinned | Complete tree |
-|---|---:|---|---:|
-| `Temporary-References-1` | 1 (`main`) | `2a7508747ebe819e2d6b6c5df0927b999787bc00` | 1,086 image files |
-| `Temporary-References-2` | 1 (`main`) | `5242fc8fec3740445a1653c4219382cd77ec6200` | 445 image files |
+| Source | Original source commit | Files |
+|---|---|---:|
+| `Temporary-References-1` | `2a7508747ebe819e2d6b6c5df0927b999787bc00` | 1,086 |
+| `Temporary-References-2` | `5242fc8fec3740445a1653c4219382cd77ec6200` | 445 |
+| **Total** | | **1,531** |
 
-Both recursive source trees returned `truncated=false`. All 1,531 tracked files are images (JPEG/PNG). No source code, API definitions, SQL/database migrations, configuration files, documentation or dependency manifests were present. Therefore there were no executable components or dependencies to merge from these sources, and no secrets or credentials were transferred.
+Both source trees were inventoried completely. The original upstream repositories now return GitHub 404, so their submodule URLs could no longer be relied on for cloning or asset delivery.
 
-## Tikora destinations inspected
+## Permanent copy and integrity verification
 
-The production repository, the master `Tikora-References` repository and all ten existing category repositories were inspected on their `main` branches; all recursive trees returned `truncated=false`. The ten categories are Multi-Guest, Co-Host, Live Streaming, Messaging, Authentication, Database, API, Security, UI/UX and Infrastructure.
+The file-level extraction manifest records every source path, source commit, Git blob SHA, size, destination repository, destination path and duplicate decision.
 
-The branch inventory found one branch (`main`) in each source and each reference repository. The production `Tikora` repository has 70 branches; their names were inventoried, but this execution did not perform a full content audit of all 69 non-default branches.
+| Disposition | Count | Final verification |
+|---|---:|---|
+| Exact match already present | 917 | Destination tree blob SHA matched |
+| Unique files previously classified as submodule-pinned | 440 | Physical destination file exists and blob SHA matched |
+| Duplicate within Source 1 | 10 | Mapped to the exact identical permanent blob |
+| Exact duplicate of Source 1 | 164 | Mapped to the exact identical permanent blob |
+| **Total** | **1,531** | **All source paths resolve to exact permanent blob matches** |
 
-## Exact-duplicate analysis
+The 440 unique images are physically stored under the permanent UI/UX reference collection. The full 1,531-entry manifest was checked against the recursive Git trees of Tikora and its permanent category repositories. Verification found **zero missing destination paths and zero Git blob SHA mismatches**. The 440 unique files were separately checked in the UI/UX repository tree: 440 present, 440 exact SHA matches.
 
-| Finding | Count |
-|---|---:|
-| Source 1 file paths | 1,086 |
-| Source 2 file paths | 445 |
-| Source 1 file paths already matching exact blobs in Tikora | 911 |
-| Source 2 file paths already matching exact blobs in Tikora | 16 |
-| Exact blob SHAs shared between the two sources | 180 |
-| Shared source blobs not already in Tikora (represented once) | 164 |
-| New unique image blobs across both sources | 440 |
+The active production reference URLs for these intake records point to permanent repositories, not either temporary source. The main production repository uses the permanent manifests and does not require Git submodules.
 
-The 440 new unique blobs comprise 175 from Source 1 and 265 unique to Source 2. The 164 cross-source repeats are represented once through Source 1. Exact matches already held in Tikora were not copied again. Duplicate decisions and destination paths are recorded for every source file in `manifests/TEMPORARY-REFERENCES-1-2-EXTRACTION.csv`.
+## Broken upstream links repaired
 
-## Preservation and destination routing
+The following upstream repositories returned GitHub 404 during the link audit:
 
-The complete original source repositories are pinned in `Tikora-UI-UX-References` under `sources/intake/`, at the exact commit SHAs above. This preserves every original image, filename, source path and Git history without duplicating binary content. The master archive is also being updated to retain the source pins and audit record.
+- `Temporary-References-1`
+- `Temporary-References-2`
+- `Reference`
+- `Creator-Hub-Live-CHL`
+- `streambay-video-platform`
 
-**Important execution limitation:** GitHub rejected the attempt to construct destination tree entries using source-repository blob SHAs that were not already in the destination repository's object store. No branch pointer was changed by that rejected attempt. To avoid unsafe/partial binary rewrites, the full source trees are preserved as pinned Git submodules rather than falsely reporting a physical file-by-file blob copy. The 440 not-previously-present unique images are accessible through those pins, but are not yet stored as standalone blobs in the category repository. Keep both source repositories available; do not delete or rename them until a full-history archival copy replaces the pins.
+Their broken Git submodule entries and gitlink paths have been removed from the master archive and UI/UX reference repository. This prevents normal clones from trying to initialize unavailable upstreams. Original source names, commit IDs, file paths, blob SHAs and routing decisions remain preserved in the manifests and historical records.
 
-## Co-Host routing
+No permanent category repository was replaced, renamed or overwritten. The Co-Host and Multi-Guest repositories remain separate.
 
-The production LIVE participation map identifies 11 Co-Host captures in Source 1. Three are exact SHA matches already stored under `Tikora-CoHost-References/references/Crop References/co host reference/`; the other eight are exact matches already stored in `Tikora-UI-UX-References/references/`. The Co-Host manifest now records all 11 source-to-destination mappings, and its index explains why no duplicate images were copied. Multi-Guest remains a separate capability and destination.
+## Separate legacy Reference limitation
 
-## Production integration, tests and safety
+The legacy `Reference` upstream has 519 indexed images. Of these, 438 have exact copies in permanent Tikora category repositories. The remaining 81 have no matching binary in the accessible permanent repository trees and remain explicitly marked `source-unavailable` in the production manifest. Their URLs must not be represented as working or silently redirected to unrelated images.
 
-The sources contain reference images only, so no production runtime component, API, schema, dependency or code implementation was eligible for integration. Production application code was not changed. The intended production integration is reference discoverability and a synchronized master-reference submodule pointer. No database migration was executed and no hosted service was modified.
+## Production impact
 
-Verification performed: complete non-truncated source/destination tree inventory; branch inventory; exact Git blob SHA comparison; cross-source deduplication; commit-pin validation; and destination manifest/index updates. An application build was not run because no executable production source changed. Full non-default production branch review, perceptual image review and standalone physical binary archival remain outstanding.
+The December intake sources contain images only; they introduce no executable code, runtime package, database schema, API, or service configuration. The active Reference Vault continues to load from the permanent manifest and category repositories. The production manifest has 1,473 available assets and 81 explicitly unavailable legacy Reference entries.
 
-## Preservation rule
+## Preservation and cleanup
 
-Retain the original two source repositories and their histories while the new pins are in use. Do not delete, rename or overwrite any source or existing Tikora reference assets as part of this intake.
+The original source commit IDs and file-level provenance are retained in the permanent master manifest. The 440 unique image files and all exact duplicate mappings are present in permanent repositories. The broken upstream submodule pointers have been removed. No temporary repository was deleted by this repair operation; the upstreams already returned 404 during verification.
+
+## Verification result
+
+- 1,531 intake source records accounted for.
+- 440 unique permanent image files present and SHA-verified.
+- 917 pre-existing destination matches verified.
+- 174 duplicate mappings retained.
+- 0 missing intake destination paths.
+- 0 intake destination Git blob SHA mismatches.
+- 81 legacy Reference images remain unavailable and explicitly marked.
+- Broken submodule references removed from the two archive repositories.

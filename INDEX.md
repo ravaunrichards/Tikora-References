@@ -14,10 +14,10 @@ Verified: 2026-12-16
 |---|---|---|
 | [Tikora](https://github.com/ravaunrichards/Tikora) | Production application/source of truth | Main tree inspected; production files preserved |
 | [Tikora-References](https://github.com/ravaunrichards/Tikora-References) | Permanent master reference archive, original source pins, inventories, manifests and audit history | Authoritative; preserve |
-| [Reference](https://github.com/ravaunrichards/Reference) | Original permanent visual/product walkthrough source | Pinned source |
-| Temporary reference intake sources | Two temporary-only sources: Temporary-Reference (880 files) and Temporary-Reference- (521 files); 1,401 files total routed to permanent destinations with source integrity verified | Consolidated; neither is a permanent repository or dependency |
-| [Creator-Hub-Live-CHL](https://github.com/ravaunrichards/Creator-Hub-Live-CHL) | Supplemental LIVE, LiveKit, guest, UI, database and QA source | Pinned supplemental source |
-| [streambay-video-platform](https://github.com/ravaunrichards/streambay-video-platform) | Supplemental video upload/playback and creator-channel source | Pinned supplemental source |
+| `Reference` (upstream currently returns 404) | Legacy visual/product walkthrough source | 438 of 519 images have verified permanent copies; 81 remain unavailable; broken submodule removed |
+| Temporary reference intake sources | Historical temporary-only sources; all 1,531 paths from the two December intakes have verified permanent destinations, including 440 unique physical copies | Upstream repositories return 404; no submodule or runtime dependency remains |
+| `Creator-Hub-Live-CHL` (upstream currently returns 404) | Historical supplemental LIVE, LiveKit, guest, UI, database and QA source | Broken submodule removed; source identity retained in historical records |
+| `streambay-video-platform` (upstream currently returns 404) | Historical video upload/playback and creator-channel source | Broken submodule removed; source identity retained in historical records |
 | [Tikora-Multi-Guest-References](https://github.com/ravaunrichards/Tikora-Multi-Guest-References) | Multi-Guest only | 9 Temporary-Reference files SHA-verified; other pinned sources retained |
 | [Tikora-CoHost-References](https://github.com/ravaunrichards/Tikora-CoHost-References) | Co-Host only | 11 Temporary-Reference files SHA-verified; other pinned sources retained |
 | [Tikora-Live-Streaming-References](https://github.com/ravaunrichards/Tikora-Live-Streaming-References) | LIVE streaming | 3 Temporary-Reference files SHA-verified |
@@ -29,7 +29,7 @@ Verified: 2026-12-16
 | [Tikora-UI-UX-References](https://github.com/ravaunrichards/Tikora-UI-UX-References) | UI/UX and design system | 1,014 earlier manifest entries SHA-verified; 520 secondary-source images SHA-verified and deduplicated against permanent Reference and Live Streaming collections |
 | [Tikora-Infrastructure-References](https://github.com/ravaunrichards/Tikora-Infrastructure-References) | Infrastructure and DevOps | Existing repository; no Temporary-Reference files assigned |
 
-The permanent original Reference and supplemental Creator-Hub-Live-CHL and streambay-video-platform collections remain pinned source repositories. Category repositories provide organized feature-specific access and curated copies; they do not replace the master repository or upstream source histories.
+The original Reference, Creator-Hub-Live-CHL and streambay-video-platform upstreams currently return GitHub 404. Their broken submodule pointers have been removed; surviving source identities and commit metadata remain in historical manifests. Permanent category repositories provide the accessible feature-specific reference files.
 
 ## Supplemental source repositories
 
@@ -53,17 +53,16 @@ The permanent original Reference and supplemental Creator-Hub-Live-CHL and strea
 - [Duplicate-resolution manifest](docs/DUPLICATE-RESOLUTION-MANIFEST.md)
 - [Upload and integrity verification](docs/UPLOAD-VERIFICATION.md)
 
-## Initialize preserved source collections
+## Clone and use permanent reference collections
 
-Clone the master repository normally, then initialize the public permanent Reference source only:
+Clone the master archive normally:
 
 ```bash
 git clone https://github.com/ravaunrichards/Tikora-References.git
 cd Tikora-References
-git submodule update --init --depth 1 -- Reference
 ```
 
-Supplemental private source pins remain recorded in `.gitmodules` and require their own access permissions; they are not required by Tikora's Reference Vault.
+No Git submodule initialization is required. All 1,531 entries from Temporary-References-1/2 have permanent destinations with exact source blob SHA matches. The 440 unique images are physically stored in `Tikora-UI-UX-References`; the remaining entries map to exact matches or duplicate copies in permanent repositories. The 81 unavailable legacy Reference images remain explicitly identified in the production manifest.
 
 ## Separation rules
 
@@ -79,12 +78,14 @@ The central manifests document source inventory and duplicate candidates. The tw
 
 The master `Tikora-References` repository, its original source pins and upstream source histories must remain preserved independently of temporary-source cleanup.
 
-## Additional intake repositories — 16 December 2026
+## Additional intake migration — 16 December 2026
 
-- [Temporary-References-1](https://github.com/ravaunrichards/Temporary-References-1) — 1,086 image files, pinned at `2a7508747ebe819e2d6b6c5df0927b999787bc00`.
-- [Temporary-References-2](https://github.com/ravaunrichards/Temporary-References-2) — 445 image files, pinned at `5242fc8fec3740445a1653c4219382cd77ec6200`.
-- Both complete sources are pinned under `sources/intake/` in `Tikora-UI-UX-References` and in this master repository. Their full Git history is preserved.
-- [File-level disposition manifest](manifests/TEMPORARY-REFERENCES-1-2-EXTRACTION.csv) records all 1,531 source paths, SHA values, deduplication decisions and destination paths.
-- [Execution and limitations report](docs/TEMPORARY-REFERENCES-1-2-EXECUTION-2026-12-16.md) records source inspection, verification and outstanding archival work.
+- `Temporary-References-1`: 1,086 original image paths; source commit `2a7508747ebe819e2d6b6c5df0927b999787bc00`.
+- `Temporary-References-2`: 445 original image paths; source commit `5242fc8fec3740445a1653c4219382cd77ec6200`.
+- All 1,531 manifest entries have verified permanent destination paths and exact Git blob SHA matches across Tikora and its permanent category repositories.
+- 440 unique image files are physically stored in `Tikora-UI-UX-References`; 917 were already present and 174 duplicate entries are represented by identical copies.
+- Both upstream repositories currently return GitHub 404. Their broken submodule links have been removed from the master and UI/UX repositories; original source commit IDs and file-level provenance remain recorded.
+- [File-level disposition manifest](manifests/TEMPORARY-REFERENCES-1-2-EXTRACTION.csv) records source paths, hashes, deduplication decisions and destinations.
+- [Execution and link-repair record](docs/TEMPORARY-REFERENCES-1-2-EXECUTION-2026-12-16.md) records the verification evidence and remaining legacy-source limitation.
 
-These two similarly named repositories are distinct from the earlier `Temporary-Reference` and `Temporary-Reference-` intakes documented in the historical consolidation receipts.
+The 81 unavailable legacy Reference images are separate from these 1,531 intake paths. Their original upstream also returns 404; 438 exact copies remain available from permanent category repositories.
