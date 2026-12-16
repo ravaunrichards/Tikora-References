@@ -26,7 +26,7 @@ Verified: 2026-12-16
 | [Tikora-Database-References](https://github.com/ravaunrichards/Tikora-Database-References) | Database and data model | Existing repository; no Temporary-Reference files assigned |
 | [Tikora-API-References](https://github.com/ravaunrichards/Tikora-API-References) | APIs and integrations | Existing repository; no Temporary-Reference files assigned |
 | [Tikora-Security-References](https://github.com/ravaunrichards/Tikora-Security-References) | Security and privacy | Existing repository; no Temporary-Reference files assigned |
-| [Tikora-UI-UX-References](https://github.com/ravaunrichards/Tikora-UI-UX-References) | UI/UX and design system | 1,014 earlier manifest entries plus 520 additional temporary visual assets SHA-verified |
+| [Tikora-UI-UX-References](https://github.com/ravaunrichards/Tikora-UI-UX-References) | UI/UX and design system | 1,014 earlier manifest entries SHA-verified; 520 secondary-source images SHA-verified and deduplicated against permanent Reference and Live Streaming collections |
 | [Tikora-Infrastructure-References](https://github.com/ravaunrichards/Tikora-Infrastructure-References) | Infrastructure and DevOps | Existing repository; no Temporary-Reference files assigned |
 
 The permanent original Reference and supplemental Creator-Hub-Live-CHL and streambay-video-platform collections remain pinned source repositories. Category repositories provide organized feature-specific access and curated copies; they do not replace the master repository or upstream source histories.
@@ -41,6 +41,7 @@ The permanent original Reference and supplemental Creator-Hub-Live-CHL and strea
 
 - [Complete source file index](manifests/REFERENCE-FILE-INDEX.csv) — 3,448 audited file paths with source commit, blob SHA and size.
 - [Complete category routing manifest](manifests/CATEGORY-ROUTING-MANIFEST.csv) — all 3,448 source paths assigned to a canonical category repository, with direct-migration status and manual-review flag.
+- [Secondary temporary-source deduplication manifest](manifests/TEMPORARY-REFERENCE-DASH-DEDUPLICATION.csv) — 520 exact duplicate files mapped to their existing permanent destinations.
 - [Exact duplicate candidates](manifests/EXACT-DUPLICATE-BLOB-CANDIDATES.csv) — additional path occurrences for byte-identical blobs.
 - [Duplicate analysis](docs/EXACT-DUPLICATE-ANALYSIS.md) — duplicate counts and safe-resolution policy.
 
@@ -70,6 +71,6 @@ Multi-Guest and Co-Host are separate capabilities and separate repositories. Co-
 
 ## Current limitations
 
-The central manifests document source inventory and duplicate candidates. The two temporary intake sources have been consolidated: 880 files from Temporary-Reference and 521 files from Temporary-Reference- (520 image assets plus the website-link list). The 880 first-source files have exact Git blob SHA matches in permanent category repositories; all 520 migrated images have exact Git blob SHA matches and 520 SHA-256 manifest records. The website links are archived in the master repository. Neither temporary source repository was deleted; you can delete those temporary repositories after reviewing the permanent destinations.
+The central manifests document source inventory and duplicate candidates. The two temporary intake sources have been consolidated: 880 files from Temporary-Reference and 521 files from Temporary-Reference- (520 image assets plus the website-link list). The 880 first-source files have exact Git blob SHA matches in permanent category repositories. Of the second source, 519 images are exact duplicates of the permanent Reference repository and one is an exact duplicate of the permanent Live Streaming repository; redundant copies were removed. The website links are archived in the master repository. The Tikora app's active Reference Vault URLs now point to permanent category repositories, not Temporary-Reference. Neither temporary source repository was deleted; you can delete those temporary repositories after reviewing the permanent destinations.
 
 The master `Tikora-References` repository, its original source pins and upstream source histories must remain preserved independently of temporary-source cleanup.
