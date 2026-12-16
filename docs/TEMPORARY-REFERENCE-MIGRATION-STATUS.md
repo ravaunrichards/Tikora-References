@@ -1,30 +1,32 @@
 # Temporary-Reference Consolidation Status
 
-Checked against the source commit `f399e3daf1471cfe486de7c59041dee91a9ba835` and central `Tikora-References` main.
+Latest verified against the current source branch and central `Tikora-References` main.
 
 ## Verified facts
 
-- Source inventory: 1,035 blobs, 14 directories; source tree is not truncated.
-- Central category routing manifest: 1,035 rows for Temporary-Reference.
-- Routing: 1,014 UI/UX; 11 Co-Host; 9 Multi-Guest; 1 Live Streaming.
-- Physically copied in this pass: 8 files under `sources/Temporary-Reference/`.
-- SHA verification: 8 of 8 copied blobs exactly match the source Git blob SHA.
-- Not yet physically copied: 1,027 files.
-- Original source submodule pointer remains in the central repository to keep all remaining files accessible.
+- Original pinned source commit: `f399e3daf1471cfe486de7c59041dee91a9ba835`.
+- Original pinned source tree: 1,035 file blobs across 14 directories.
+- Two additional audio-only JPEGs were found on the source repository's current branch and separately indexed.
+- Central routing manifest: 1,037 Temporary-Reference rows (1,035 pinned-source rows plus 2 current-head rows).
+- Physically archived: 143 source assets under `sources/Temporary-Reference/`.
+- Destination SHA verification: 143 of 143 exact Git blob SHA matches.
+- Of those 143, 141 are from the pinned source tree and 2 are additional current-head assets.
+- 20 of the pinned-source files were already migrated into dedicated category repositories (11 Co-Host and 9 Multi-Guest); 123 additional files were newly copied into the central archive.
+- Current Temporary-Reference main branch: 894 file blobs remain; its recursive tree is not truncated.
+- All 143 transferred source files were removed from the Temporary-Reference current branch only after destination SHA verification and manifest updates.
+- The original Temporary-Reference repository and its history have not been deleted.
 
-## Verified copied files
+## Current migration state
 
-| Original source path | Source and destination blob SHA |
-|---|---|
-| `1.png` | `d34176a2bc1ed639099e2251f4e8e24086f21c53` |
-| `20261112_103806.jpg` | `7704edce10f7b7acbf6a207e1ef353480639107e` |
-| `20261112_104923.jpg` | `8826dc4eaceaa3c492e28a2080ff1473cbf7138f` |
-| `20261112_104958.jpg` | `6a8ee505c529cdc01bbdae80feb07a5f5a376262` |
-| `20261112_105055.jpg` | `30c2495b6bf2aa7105f03b4c8ff41b14031b0d4a` |
-| `20261112_105241.jpg` | `c156c579b8fc6aa2c5110714b4de8c53d1503cfc` |
-| `20261112_105335.jpg` | `5aeecbd111ae6ea4129942d5e9372652c1b5eedb` |
-| `Badges_Level_01-50/Badges_Level_01-50_preview.jpg` | `84b679c6b73b75de91c46a2d3df0ecbbca15f9b5` |
+| Manifest state | Files |
+|---|---:|
+| COPIED_SHA_VERIFIED | 123 |
+| MIGRATED_SHA_MATCH (category repositories) | 20 |
+| AVAILABLE_VIA_PINNED_SOURCE | 894 |
+| Total indexed rows | 1,037 |
+
+The 20 category-migrated files remain in their dedicated repositories and have also been preserved in the central source archive. Co-Host and Multi-Guest stay separate.
 
 ## Required completion gate
 
-The Temporary-Reference repository is **not safe to delete yet**. Complete the remaining 1,027 physical copies in verified batches, update the migration manifest from `AVAILABLE_VIA_PINNED_SOURCE` to a copied-and-verified state only after SHA checks, verify every category destination, then remove the temporary submodule pointer only after the replacement is complete. Preserve the original repository until that gate passes.
+Do not delete the Temporary-Reference repository yet. Copy the remaining 894 files in verified batches, mark them copied only after exact SHA comparison, and update the category indexes. Then replace every central/category/production reference to the temporary source with the verified permanent destinations and perform a final tree and link audit.
