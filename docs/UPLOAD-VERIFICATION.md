@@ -52,6 +52,12 @@ Clone any category repository with `git clone --recurse-submodules` or initializ
 - No original source files or duplicate candidates were deleted.
 - Exact byte equality alone is not used as a deletion decision.
 
+## Complete source routing
+
+- Created manifests/CATEGORY-ROUTING-MANIFEST.csv with 3,448 source-path rows, each including source repository, pinned commit, original path, canonical category repository, source collection path, blob SHA, byte size and migration status.
+- 154 rows are marked MIGRATED_SHA_MATCH; 3,294 are marked AVAILABLE_VIA_PINNED_SOURCE.
+- 1,650 broad visual/general-technical path assignments are explicitly flagged for manual review rather than being silently treated as certain.
+
 ## Remaining checks
 
 - 3,294 source paths have not been physically copied into category repositories; they remain accessible through the pinned source collections.
