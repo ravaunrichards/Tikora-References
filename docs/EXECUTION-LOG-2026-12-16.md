@@ -68,3 +68,11 @@ git submodule update --init --recursive
 5. Compare source and destination Git blob SHAs.
 6. Record source repository, commit, original path, destination path, blob SHA, size and status in the destination manifest.
 7. Retain original source repositories and histories.
+
+
+## Production repository reference pointer
+
+- Updated the Tikora production repository's `Tikora References` gitlink to the latest central reference commit `7951604139655e0348f45563d5da5226b72512f1`.
+- Production commit: `3b9dba80e51ccbb5ee4b48c8b42498e39152642f`.
+- Re-fetched the production main recursive tree and verified that `Tikora References` points to the exact central commit above.
+- No production application source files were changed; only the reference submodule pointer was advanced.
