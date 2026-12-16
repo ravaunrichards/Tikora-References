@@ -1,0 +1,36 @@
+# Tikora Reference Ecosystem — Master Index
+
+Production source of truth: https://github.com/ravaunrichards/Tikora
+Central directory: this repository
+Verified: 2026-12-16
+
+## Repository directory
+
+| Repository | Role | Verified contents | Status |
+|---|---|---:|---|
+| [Tikora](https://github.com/ravaunrichards/Tikora) | Production application/source of truth | 179 blobs, 35 directories, central submodule | Inspected; main and 60+ branches listed |
+| [Tikora-References](https://github.com/ravaunrichards/Tikora-References) | Central index and source pinning | 2 blobs, 2 submodule gitlinks | Active |
+| [Reference](https://github.com/ravaunrichards/Reference) | Permanent visual/product walkthrough | 520 blobs: 519 images + reference websites.txt | Pinned source |
+| [Temporary-Reference](https://github.com/ravaunrichards/Temporary-Reference) | Additional screenshots, layouts, badges and feature material | 1,035 blobs, 14 directories | Pinned source |
+
+The connected account returned 10 repositories in total; its second listing page was empty. No other accessible Tikora-named repository was found. The other six repositories were unrelated by name.
+
+## Audit documents
+
+- [Repository inventory](docs/REPOSITORY-INVENTORY.md)
+- [Feature/category destination register](docs/CATEGORY-DESTINATION-REGISTER.md)
+- [Source-to-destination migration manifest](docs/MIGRATION-MANIFEST.md)
+- [Duplicate-resolution manifest](docs/DUPLICATE-RESOLUTION-MANIFEST.md)
+- [Upload and integrity verification](docs/UPLOAD-VERIFICATION.md)
+
+## Initialize preserved source collections
+
+Clone with submodules, or run: git submodule update --init --recursive
+
+## Separation rules
+
+Multi-Guest and Co-Host are separate capabilities and separate categories. Co-Host covers simultaneous hosts, host roles/compositions and host-vs-host modes. Multi-Guest covers invitations, participant roster, capacity, join/leave/removal and guest publishing permissions. Shared LIVE layouts may be cross-referenced without merging the feature domains.
+
+## Current limitations
+
+This audit inspected the complete default-branch recursive trees of the four Tikora repositories. Production branch names were inventoried, but every non-default branch tree has not yet been content-compared. The connected GitHub actions available here do not expose repository creation or binary blob transfer. Therefore category-specific repositories and bulk binary migrations are not claimed as completed. Original source repositories remain intact.
