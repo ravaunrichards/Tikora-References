@@ -39,3 +39,13 @@ Completion gate: do not declare consolidation complete until all registered dest
 ## Supplemental branch verification — 2026-12-16
 
 The 15 reference/feature-priority non-default Tikora branches listed in `PRODUCTION-BRANCH-INVENTORY.md` were fetched recursively by commit SHA. All returned complete, non-truncated trees. This closes the earlier connector limitation for those priority branches. The remaining 54 non-default branches have names inventoried but have not all received recursive tree/content comparison. No branch was merged, deleted or modified during this audit.
+
+
+## Direct category migration verification — 2026-12-16
+
+- Tikora-Multi-Guest-References now contains 37 migrated source files. Its source manifest records 37/37 exact blob SHA matches against Temporary-Reference and Creator-Hub-Live-CHL pinned commits.
+- Tikora-CoHost-References now contains 11 migrated source files. Its source manifest records 11/11 exact blob SHA matches against the Temporary-Reference pinned commit.
+- Total physically migrated and hash-matched in this execution: 48 files.
+- All source paths are preserved under sources/<source-repository>/<original-path>.
+- Original source files and source repository histories remain unchanged.
+- The remaining category repositories still require migration batches. This does not close the full ecosystem completion gate.
