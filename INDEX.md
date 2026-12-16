@@ -55,11 +55,15 @@ The permanent original Reference and supplemental Creator-Hub-Live-CHL and strea
 
 ## Initialize preserved source collections
 
-Clone with submodules, or run:
+Clone the master repository normally, then initialize the public permanent Reference source only:
 
 ```bash
-git submodule update --init --recursive
+git clone https://github.com/ravaunrichards/Tikora-References.git
+cd Tikora-References
+git submodule update --init --depth 1 -- Reference
 ```
+
+Supplemental private source pins remain recorded in `.gitmodules` and require their own access permissions; they are not required by Tikora's Reference Vault.
 
 ## Separation rules
 
