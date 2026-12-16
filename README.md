@@ -21,9 +21,11 @@ git submodule update --init --recursive
 ## Collections
 
 - `Reference/` — permanent reference collection (`ravaunrichards/Reference`).
-- `Temporary-Reference/` — temporary reference collection (`ravaunrichards/Temporary-Reference`), with exact copies already held in `Reference/` removed.
+- `Temporary-Reference/` — temporary reference collection (`ravaunrichards/Temporary-Reference`).
+- `sources/Creator-Hub-Live-CHL/` — supplemental LIVE, LiveKit, guest, UI, database and QA references.
+- `sources/streambay-video-platform/` — supplemental video upload, playback, creator channel and API-test references.
 
-The original source repositories remain separate; this repository pins their exact commits. Add future reference-only material here, or to the appropriate source collection, and update the pinned submodule commit when a source collection changes.
+The original source repositories remain separate; this repository pins their exact commits. The two `sources/` submodules are adjacent-project references, not production dependencies or replacement implementations. Add future reference-only material here, or to the appropriate source collection, and update the pinned submodule commit when a source collection changes.
 
 
 ## Master index and audit records
