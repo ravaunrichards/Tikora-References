@@ -1,0 +1,29 @@
+# Upload and Integrity Verification Report
+
+Audit snapshot: 2026-12-16.
+
+## Verified
+
+- Repository listing completed: 10 accessible repositories; second page empty.
+- Recursive tree reads completed without truncation for Tikora, Tikora-References, Reference and Temporary-Reference.
+- Reference: 520 blobs.
+- Temporary-Reference: 1,035 blobs and 14 directories.
+- Tikora-References: 2 blobs and 2 submodule gitlinks.
+- Tikora production: 179 blobs and 35 directories.
+- Central submodule pointers match the current main-branch source commits observed in this audit.
+- Production pins the central commit containing those two source pointers.
+- Exact cross-source blob-SHA comparison returned zero matches.
+- No source files were deleted or modified during this audit.
+
+## Not verified / blocked
+
+- Full byte-for-byte download/re-upload of all source blobs.
+- Perceptual image duplicate analysis and semantic document comparison.
+- Full content comparison of all non-default production branches.
+- Creation of category-specific repositories in the destination register.
+- End-to-end resumable binary upload/retry tests.
+- Per-file destination checksum validation for a physical migration.
+
+The connected GitHub actions available here support repository listing, tree reads, text file reads and text commits, but do not expose repository creation or binary repository-blob transfer. GitHub fetch rejects binary/non-UTF-8 responses. The source repositories and pinned submodules were preserved rather than risking partial uploads or deletion.
+
+Completion gate: do not declare consolidation complete until all registered destinations exist, all intended files are migrated or deliberately retained as pinned submodules, every migrated file passes path/size/hash checks, every source path has a manifest row, and branch/history/visual duplicate reviews are closed.
