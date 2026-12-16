@@ -39,7 +39,7 @@ The central repository's `.gitmodules` and recursive Git tree pin these four sou
 
 ## Account boundary
 
-The connected owner's repository listing returned 20 repositories. The 15 Tikora production/reference repositories are listed above. The four unrelated repositories (Minglora-Social-Network, Creator-Hub-Creator-Network-CHCN, Lead-King-Phone-Broadcast and Nexora_English_64) are excluded from this Tikora-only work. No files from those unrelated projects are to be imported.
+The connected owner's repository listing returned 20 repositories. The 16 Tikora production/reference repositories are listed above. The four unrelated repositories (Minglora-Social-Network, Creator-Hub-Creator-Network-CHCN, Lead-King-Phone-Broadcast and Nexora_English_64) are excluded from this Tikora-only work. No files from those unrelated projects are to be imported.
 
 ## Consolidation findings
 
