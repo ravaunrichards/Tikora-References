@@ -9,7 +9,7 @@ Verified: 2026-12-16
 | Repository | Role | Verified contents | Status |
 |---|---|---:|---|
 | [Tikora](https://github.com/ravaunrichards/Tikora) | Production application/source of truth | 179 blobs, 35 directories, central submodule | Inspected; main and 60+ branches listed |
-| [Tikora-References](https://github.com/ravaunrichards/Tikora-References) | Central index and source pinning | 2 blobs, 2 submodule gitlinks | Active |
+| [Tikora-References](https://github.com/ravaunrichards/Tikora-References) | Central index and source pinning | 8 tracked files, 2 submodule gitlinks | Active |
 | [Reference](https://github.com/ravaunrichards/Reference) | Permanent visual/product walkthrough | 520 blobs: 519 images + reference websites.txt | Pinned source |
 | [Temporary-Reference](https://github.com/ravaunrichards/Temporary-Reference) | Additional screenshots, layouts, badges and feature material | 1,035 blobs, 14 directories | Pinned source |
 
