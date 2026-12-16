@@ -15,9 +15,13 @@ Audit snapshot: 2026-12-16.
 - Exact cross-source blob-SHA comparison returned zero matches.
 - No source files were deleted or modified during this audit.
 
+- Additional supplemental source trees read without truncation: Creator-Hub-Live-CHL (1,882 blobs, 70 directories) and streambay-video-platform (11 blobs, 4 directories).
+- Both supplemental source commits pinned in the central repository and .gitmodules updated.
+
 ## Not verified / blocked
 
 - Full byte-for-byte download/re-upload of all source blobs.
+- Minglora-Social-Network inspection remains blocked by GitHub HTTP 403 Terms of Service enforcement.
 - Perceptual image duplicate analysis and semantic document comparison.
 - Full content comparison of all non-default production branches.
 - Creation of category-specific repositories in the destination register.
