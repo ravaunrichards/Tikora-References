@@ -1,28 +1,41 @@
 # Temporary Reference Source Archive
 
-This directory is the canonical in-repository landing area for material migrated from the former Temporary-Reference collection.
+This is the canonical in-repository archive for files transferred from the former Temporary-Reference collection. Original relative paths and filenames are retained.
 
 ## Source provenance
 
-- Source repository: https://github.com/ravaunrichards/Temporary-Reference
-- Pinned source commit: `f399e3daf1471cfe486de7c59041dee91a9ba835`
-- Source tree: 1,035 files and 14 directories
-- Original relative paths and filenames are preserved under this directory.
-- Do not rename timestamped screenshots or crop files without adding an alias/metadata record that preserves the original source name and SHA.
+- Repository: https://github.com/ravaunrichards/Temporary-Reference
+- Original pinned source commit: `f399e3daf1471cfe486de7c59041dee91a9ba835`
+- Original pinned tree: 1,035 file blobs across 14 directories.
+- Two additional JPEG assets were found on the source repository's current branch and separately indexed.
+- Source path, source commit, source blob SHA, category destination and migration state are recorded in `manifests/CATEGORY-ROUTING-MANIFEST.csv`.
 
-## Current physical-copy status
+## Current verified migration
 
-The initial 8 root-level visual assets have been copied into this directory and their destination Git blob SHAs match the source SHAs exactly. The other 1,027 files are still available through the pinned Temporary-Reference source submodule and are not yet physically copied here. This folder is therefore not yet a complete replacement for the source repository.
+- 143 source assets are physically present under this archive.
+- All 143 destination blobs match their corresponding source Git blob SHAs.
+- 141 files belong to the original pinned tree; 2 additional current-branch files were also copied and indexed.
+- 20 of the 141 original files were already migrated into their dedicated category repositories (11 Co-Host and 9 Multi-Guest); 123 additional assets were newly copied into this central archive.
+- The source repository's current branch has 894 file blobs remaining.
+- Those 894 files are not yet copied; the original repository must remain available until they are transferred and verified.
 
 ## Canonical category routing
 
-The central `manifests/CATEGORY-ROUTING-MANIFEST.csv` assigns all 1,035 source files:
+The original 1,035-file routing is:
 - Tikora-UI-UX-References: 1,014
 - Tikora-CoHost-References: 11
 - Tikora-Multi-Guest-References: 9
 - Tikora-Live-Streaming-References: 1
 
-Specialized Co-Host and Multi-Guest material must remain separate. Do not merge the two categories.
+Two additional current-branch audio-only live assets are routed to Tikora-Live-Streaming-References. Specialized Co-Host and Multi-Guest material remain separate.
+
+## Naming and organization rules
+
+- Preserve original filenames, extensions, capitalization and relative source folders.
+- Preserve timestamped screenshot names; do not invent descriptive replacements.
+- Keep each image in its original relative path under `sources/Temporary-Reference/`.
+- Use the central category-routing manifest as the authoritative category mapping.
+- Add descriptive aliases or catalog labels only as metadata; never replace source filenames.
 
 ## Source folders observed
 
@@ -39,8 +52,6 @@ Specialized Co-Host and Multi-Guest material must remain separate. Do not merge 
 - `audio only live/`
 - `default profile avatar/`
 
-These source folder names are preserved as provenance. Category assignments are governed by the central routing manifest, not by assumptions based on a folder name.
-
 ## Deletion gate
 
-Do not delete or archive the original Temporary-Reference repository until all 1,035 files have been copied, all source/destination blob SHAs verified, the central manifest updated, and all category indexes and production links checked.
+The source repository is not ready to be deleted. Transfer and SHA-verify the remaining 894 files, update every category index and migration record, replace all Temporary-Reference submodule links with the verified central archive/category repositories, and re-check Tikora production references before removing the temporary repository.
