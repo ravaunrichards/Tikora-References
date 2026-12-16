@@ -6,6 +6,8 @@ Audit snapshot: 2026-12-16.
 
 - Repository listing completed: 10 accessible repositories; second page empty.
 - Recursive tree reads completed without truncation for Tikora, Tikora-References, Reference and Temporary-Reference.
+- All 70 Tikora production branch names were inventoried and recorded in docs/PRODUCTION-BRANCH-INVENTORY.md.
+- Non-default recursive tree reads completed for integrate-reference-library-artwork and separate-cohost-stage-layouts; remaining slash-containing branch refs could not be fetched as Git Trees through the current connector.
 - Reference: 520 blobs.
 - Temporary-Reference: 1,035 blobs and 14 directories.
 - Tikora-References: 8 blobs and 2 submodule gitlinks.
