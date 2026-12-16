@@ -14,7 +14,7 @@ Verified 2026-12-16 against the connected GitHub account.
 | Repository | Default branch | Recursive tree | Role |
 |---|---|---:|---|
 | ravaunrichards/Tikora | main | 179 blobs, 35 directories; not truncated | Production source of truth |
-| ravaunrichards/Tikora-References | main | 2 blobs, 2 gitlinks; not truncated | Central directory |
+| ravaunrichards/Tikora-References | main | 8 blobs, 2 gitlinks; not truncated | Central directory |
 | ravaunrichards/Reference | main | 520 blobs, no directories; not truncated | Permanent screenshots and website-source note |
 | ravaunrichards/Temporary-Reference | main | 1,035 blobs, 14 directories; not truncated | Screenshots and categorized feature assets |
 
@@ -28,7 +28,7 @@ Production pins Tikora-References at 9d156902e951b1143152b67018262219d8e5bd8a. I
 
 ## Production branch inventory
 
-The Tikora production repository exposes more than 60 branches, including co-host, multi-guest, LIVE layouts, gifting, rankings, fan club, account tools, creator media, LIVE Studio, security and infrastructure work. Branches are not separate repositories and must not be blindly merged or deleted.
+The Tikora production repository exposes 70 branches, including co-host, multi-guest, LIVE layouts, gifting, rankings, fan club, account tools, creator media, LIVE Studio, security and infrastructure work. Branches are not separate repositories and must not be blindly merged or deleted.
 
 ## Production content areas
 
