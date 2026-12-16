@@ -22,11 +22,11 @@ Date: 2026-12-16
 - Source repository: https://github.com/ravaunrichards/Temporary-Reference-
 - Source files inspected: 521
 - Image assets: 520
-- Image destination: `Tikora-UI-UX-References/references/Tikora-UI-UX/Screenshots/`
-- Exact Git blob SHA matches: 520 of 520
-- SHA-256 manifest rows: 520 of 520
+- Exact duplicate matches: 519 of 520 images match the permanent `Reference` repository by Git blob SHA; the remaining image matches `Tikora-Live-Streaming-References/references/audio-only mode.jpeg` by Git blob SHA.
+- Duplicate copies were temporarily staged and SHA-256 checked, then removed from the UI/UX repository so the permanent ecosystem does not contain redundant binary copies.
+- The exact 520-file disposition is recorded in [TEMPORARY-REFERENCE-DASH-DEDUPLICATION.csv](../manifests/TEMPORARY-REFERENCE-DASH-DEDUPLICATION.csv).
 - Remaining text source: `reference websites.txt`, archived as [REFERENCE-WEBSITES.md](REFERENCE-WEBSITES.md) in this master repository.
-- Result: all 521 source files have permanent destinations.
+- Result: all 521 source files have permanent destinations; zero unique images were lost.
 
 ## Combined result
 
