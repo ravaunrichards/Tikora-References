@@ -35,3 +35,7 @@ Audit snapshot: 2026-12-16.
 The connected GitHub actions available here support repository listing, tree reads, text file reads and text commits, but do not expose repository creation or binary repository-blob transfer. GitHub fetch rejects binary/non-UTF-8 responses. The source repositories and pinned submodules were preserved rather than risking partial uploads or deletion.
 
 Completion gate: do not declare consolidation complete until all registered destinations exist, all intended files are migrated or deliberately retained as pinned submodules, every migrated file passes path/size/hash checks, every source path has a manifest row, and branch/history/visual duplicate reviews are closed.
+
+## Supplemental branch verification — 2026-12-16
+
+The 15 reference/feature-priority non-default Tikora branches listed in `PRODUCTION-BRANCH-INVENTORY.md` were fetched recursively by commit SHA. All returned complete, non-truncated trees. This closes the earlier connector limitation for those priority branches. The remaining 54 non-default branches have names inventoried but have not all received recursive tree/content comparison. No branch was merged, deleted or modified during this audit.
