@@ -21,6 +21,12 @@ The connected account returned 10 repositories in total; its second listing page
 - [Adjacent repository review](docs/ADJACENT-REPOSITORY-REVIEW.md) records the other six account repositories, the two additional pinned reference sources, and the inaccessible Minglora candidate.
 - [Creator-Hub-Live-CHL](https://github.com/ravaunrichards/Creator-Hub-Live-CHL) and [StreamBay](https://github.com/ravaunrichards/streambay-video-platform) are pinned as supplemental sources under `sources/`.
 
+## Complete manifests
+
+- [Complete source file index](manifests/REFERENCE-FILE-INDEX.csv) — 3,448 paths with source commit, blob SHA and size.
+- [Exact duplicate candidates](manifests/EXACT-DUPLICATE-BLOB-CANDIDATES.csv) — every additional path occurrence for byte-identical blobs.
+- [Duplicate analysis](docs/EXACT-DUPLICATE-ANALYSIS.md) — counts and safe-resolution policy.
+
 ## Audit documents
 
 - [Repository inventory](docs/REPOSITORY-INVENTORY.md)
